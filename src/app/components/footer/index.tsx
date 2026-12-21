@@ -12,7 +12,7 @@ const Footers = styled.div`
 `;
 
 export default function Footer() {
-  const authMember = true;
+  const authMember = null;
 
   return (
     <Footers>
@@ -20,7 +20,7 @@ export default function Footer() {
         <Stack direction={"row"} sx={{ mt: "94px" }}>
           <Stack direction={"column"} style={{ width: "340px" }}>
             <Box>
-              <img width={"100px"} src={"/icons/burak.svg"} alt="No img?" />
+              <img width={"100px"} src={"/icons/zafar_kabob.svg"} alt="No img?" />
             </Box>
             <Box className={"foot-desc-txt"}>
               Focusing on the gourmet Turkish breakfast as well as the youth

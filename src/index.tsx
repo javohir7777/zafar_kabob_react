@@ -1,5 +1,7 @@
-import * as React from "react";
+import React from "react";
 import { createRoot } from "react-dom/client";
+import { Provider } from "react-redux";
+import { store } from "./app/store";
 import App from "./app/App";
 import reportWebVitals from "./reportWebVitals";
 import CssBaseline from "@mui/material/CssBaseline";
@@ -7,22 +9,24 @@ import { ThemeProvider } from "@mui/material";
 import theme from "./app/MaterialTheme";
 import { BrowserRouter as Router } from "react-router-dom";
 import "./css/index.css";
+import ContextProvider from "./app/context/ContextProvider";
 
-const root = createRoot(document.getElementById("root") as HTMLElement);
+const container = document.getElementById("root")!;
+const root = createRoot(container);
 
 root.render(
   <React.StrictMode>
-    <ThemeProvider theme={theme}>
-      <CssBaseline />
-      <Router
-        future={{
-          v7_startTransition: true,
-          v7_relativeSplatPath: true,
-        }}
-      >
-        <App />
-      </Router>
-    </ThemeProvider>
+    <Provider store={store}>
+      <ContextProvider>
+        <ThemeProvider theme={theme}>
+          <CssBaseline />
+          <Router>
+            <App />
+          </Router>
+        </ThemeProvider>
+      </ContextProvider>
+    </Provider>
+    ,
   </React.StrictMode>,
 );
 
