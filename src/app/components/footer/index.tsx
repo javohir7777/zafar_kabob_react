@@ -20,12 +20,16 @@ export default function Footer() {
         <Stack direction={"row"} sx={{ mt: "94px" }}>
           <Stack direction={"column"} style={{ width: "340px" }}>
             <Box>
-              <img width={"100px"} src={"/icons/zafar_kabob.svg"} alt="No img?" />
+              <img
+                width={"100px"}
+                src={"/icons/zafar_kabob.svg"}
+                alt="No img?"
+              />
             </Box>
             <Box className={"foot-desc-txt"}>
               Focusing on the gourmet Turkish breakfast as well as the youth
-              society, CZN Burak Gurme aims to bring Turkish cuisine back. CZN
-              Burak Gurme creates an illusion with its cuisine.
+              society, CZN Zafar kabob Gurme aims to bring Turkish cuisine back.
+              CZN Zafar kabob Gurme creates an illusion with its cuisine.
             </Box>
             <Box className="sns-context">
               <img src={"/icons/facebook.svg"} alt="No img?" />

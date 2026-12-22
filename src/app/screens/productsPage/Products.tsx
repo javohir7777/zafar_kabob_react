@@ -102,7 +102,7 @@ export default function Products(props: ProductsProps) {
         >
           <Stack className={"avatar-big-box"}>
             <Stack className={"top-text"}>
-              <p>Burak Restaurant</p>
+              <p>Zafar kabob Restaurant</p>
               <Stack className={"single-search-big-box"}>
                 <input
                   type={"search"}
