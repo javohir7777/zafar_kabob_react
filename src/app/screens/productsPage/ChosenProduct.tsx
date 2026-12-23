@@ -133,7 +133,7 @@ export default function ChosenProduct(props: ChosenProductProps) {
                   });
                 }}
               >
-                Add To Basket
+                Add To Basket.
               </Button>
             </div>
           </Box>
