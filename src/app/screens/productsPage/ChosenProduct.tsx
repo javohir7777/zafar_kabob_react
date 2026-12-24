@@ -1,8 +1,7 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { Container, Stack, Box } from "@mui/material";
 import { Swiper, SwiperSlide } from "swiper/react";
 import RemoveRedEyeIcon from "@mui/icons-material/RemoveRedEye";
-import Divider from "../../components/divider";
 import Button from "@mui/material/Button";
 import Rating from "@mui/material/Rating";
 import "swiper/css";
@@ -16,13 +15,17 @@ import { Product } from "../../../lib/types/product";
 import { setChosenProduct, setRestaurant } from "./slice";
 import { retrieveChosenProduct, retrieveRestaurant } from "./selector";
 import { createSelector } from "reselect";
-import { useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import ProductService from "../../services/ProductService";
 import { useDispatch, useSelector } from "react-redux";
 import MemberService from "../../services/MemberService";
 import { Member } from "../../../lib/types/member";
 import { serverApi } from "../../../lib/config";
 import { CartItem } from "../../../lib/types/search";
+import { ProductCollection } from "../../../lib/enums/product.enum";
+import ArrowBackIcon from "@mui/icons-material/ArrowBack";
+import ShoppingCartIcon from "@mui/icons-material/ShoppingCart";
+import PhoneIcon from "@mui/icons-material/Phone";
 
 const actionDispatch = (dispatch: Dispatch) => ({
   setRestaurant: (data: Member) => dispatch(setRestaurant(data)),
@@ -51,8 +54,10 @@ export default function ChosenProduct(props: ChosenProductProps) {
   const { setRestaurant, setChosenProduct } = actionDispatch(useDispatch());
   const { chosenProduct } = useSelector(chosenProductRetriever);
   const { restaurant } = useSelector(restaurantRetriever);
+  const [thumbsSwiper, setThumbsSwiper] = useState<any>(null);
 
   useEffect(() => {
+    window.scrollTo(0, 0);
     const product = new ProductService();
 
     product
@@ -69,59 +74,102 @@ export default function ChosenProduct(props: ChosenProductProps) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  if (!chosenProduct) return null;
+  // oldingi mahsulot bir lahza ko'rinib qolmasligi uchun _id ham tekshiriladi
+  if (!chosenProduct || chosenProduct._id !== productId) return null;
+
+  const images = chosenProduct.productImages;
+  const many = images.length > 1;
+  const isDrink = chosenProduct.productCollection === ProductCollection.DRINK;
+
   return (
     <div className={"chosen-product"}>
-      <Box className={"title"}>Product Detail</Box>
-      <Container className={"product-container"}>
-        <Stack className={"chosen-product-slider"}>
-          <Swiper
-            loop={true}
-            spaceBetween={10}
-            navigation={true}
-            modules={[FreeMode, Navigation, Thumbs]}
-            className="swiper-area"
-          >
-            {chosenProduct?.productImages.map((ele, index) => {
-              const imagePath = `${serverApi}/${ele}`;
-              return (
-                <SwiperSlide key={index}>
-                  <img className="slider-image" src={imagePath} alt="No img?" />
-                </SwiperSlide>
-              );
-            })}
-          </Swiper>
-        </Stack>
-        <Stack className={"chosen-product-info"}>
-          <Box className={"info-box"}>
-            <strong className={"product-name"}>
-              {chosenProduct?.productName}
-            </strong>
-            <span className={"resto-name"}>{restaurant?.memberNick}</span>
-            <span className={"resto-name"}>{restaurant?.memberPhone}</span>
+      <Container>
+        <Link to={"/products"} className={"pd-back"}>
+          <ArrowBackIcon fontSize="small" /> Back to products
+        </Link>
 
-            <Box className={"rating-box"}>
+        <div className={"pd-grid"}>
+          <div className={"pd-gallery"}>
+            <Swiper
+              spaceBetween={10}
+              navigation={many}
+              thumbs={{
+                swiper:
+                  thumbsSwiper && !thumbsSwiper.destroyed ? thumbsSwiper : null,
+              }}
+              modules={[FreeMode, Navigation, Thumbs]}
+              className="pd-main"
+            >
+              {images.map((ele, index) => (
+                <SwiperSlide key={index}>
+                  <img
+                    src={`${serverApi}/${ele}`}
+                    alt={chosenProduct.productName}
+                  />
+                </SwiperSlide>
+              ))}
+            </Swiper>
+
+            {many ? (
+              <Swiper
+                onSwiper={setThumbsSwiper}
+                spaceBetween={12}
+                slidesPerView={4}
+                freeMode={true}
+                watchSlidesProgress={true}
+                modules={[FreeMode, Thumbs]}
+                className="pd-thumbs"
+              >
+                {images.map((ele, index) => (
+                  <SwiperSlide key={index}>
+                    <img src={`${serverApi}/${ele}`} alt="" />
+                  </SwiperSlide>
+                ))}
+              </Swiper>
+            ) : null}
+          </div>
+
+          <div className={"pd-info"}>
+            <span className={"pd-chip"}>{chosenProduct.productCollection}</span>
+            <h1 className={"pd-name"}>{chosenProduct.productName}</h1>
+
+            <div className={"pd-meta"}>
               <Rating name="half-rating" defaultValue={2.5} precision={0.5} />
-              <div className={"evaluation-box"}>
-                <div className={"product-view"}>
-                  <RemoveRedEyeIcon sx={{ mr: "10px" }} />
-                  <span>{chosenProduct?.productViwes}</span>
-                </div>
-              </div>
-            </Box>
-            <p className={"product-desc"}>
-              {chosenProduct?.productDesc
-                ? chosenProduct?.productDesc
-                : "No D ecription"}
-            </p>
-            <Divider height="1" width="100%" bg="#000000" />
-            <div className={"product-price"}>
-              <span>Price:</span>
-              <span>${chosenProduct?.productPrice}</span>
+              <span className={"pd-views"}>
+                <RemoveRedEyeIcon fontSize="small" />
+                {chosenProduct.productViwes} views
+              </span>
             </div>
-            <div className={"button-box"}>
+
+            <p className={"pd-desc"}>
+              {chosenProduct.productDesc
+                ? chosenProduct.productDesc
+                : "No description"}
+            </p>
+
+            <div className={"pd-facts"}>
+              <div>
+                <span>{isDrink ? "Volume" : "Size"}</span>
+                <strong>
+                  {isDrink
+                    ? `${chosenProduct.productVolume} litre`
+                    : chosenProduct.productSize}
+                </strong>
+              </div>
+              <div>
+                <span>Category</span>
+                <strong>{chosenProduct.productCollection}</strong>
+              </div>
+            </div>
+
+            <div className={"pd-buy"}>
+              <div>
+                <span>Price</span>
+                <strong>${chosenProduct.productPrice}</strong>
+              </div>
               <Button
                 variant="contained"
+                startIcon={<ShoppingCartIcon />}
                 onClick={(e) => {
                   e.stopPropagation();
                   onAdd({
@@ -133,11 +181,24 @@ export default function ChosenProduct(props: ChosenProductProps) {
                   });
                 }}
               >
-                Add To Basket.
+                Add To Basket
               </Button>
             </div>
-          </Box>
-        </Stack>
+
+            {restaurant ? (
+              <div className={"pd-resto"}>
+                <div>
+                  <span>Restaurant</span>
+                  <strong>{restaurant.memberNick}</strong>
+                </div>
+                <a href={`tel:${restaurant.memberPhone}`}>
+                  <PhoneIcon fontSize="small" />
+                  {restaurant.memberPhone}
+                </a>
+              </div>
+            ) : null}
+          </div>
+        </div>
       </Container>
     </div>
   );

@@ -577,178 +577,439 @@
   right: 15%;
 }
 
-/** ChosenProduct **/
-
+/* =====================================================
+   YANGI STYLE: faqat rang va shrift. Joylashuv yuqoridagidek.
+   ===================================================== */
+body:has(.products-page) {
+  background: var(--bg) !important;
+}
+.products-page {
+  overflow: hidden;
+  color: var(--text);
+  font-family: "Inter", system-ui, sans-serif;
+  background:
+    radial-gradient(
+      45rem 32rem at 90% 8%,
+      rgba(139, 92, 246, 0.24),
+      transparent 62%
+    ),
+    radial-gradient(
+      40rem 28rem at 0% 35%,
+      rgba(34, 211, 238, 0.09),
+      transparent 62%
+    ),
+    var(--bg);
+}
+.products-page .products,
+.products-page .products .address,
 .products-page .chosen-product {
-  position: relative;
-  width: 100%;
-  height: auto;
-  background: #f8f8ff;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+  background: transparent;
 }
 
-.products-page .chosen-product .product-container {
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-  margin-top: 80px;
-  margin-bottom: 150px;
+/* navbar 69px joy oladi, shuning uchun 80px - 69px */
+.products-page .products .top-text {
+  margin-top: 11px;
 }
 
-.products-page .chosen-product .chosen-product-slider {
-  width: 48%;
-  height: 480px;
-  background: #ffffff;
-  box-shadow:
-    9px 13px 14px 5px rgba(0, 0, 0, 0.25),
-    inset -1px 2px 10px 3px rgba(0, 0, 0, 0.25);
-  border-radius: 16px;
+.products-page .products .top-text p,
+.products-page .products .brands-logo .category-title,
+.products-page .products .address .title,
+.products-page .chosen-product > .title {
+  font-family: "Space Grotesk", sans-serif;
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.products-page .products .single-search-big-box {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: var(--line);
+  box-shadow: none;
+}
+.products-page .products .single-search-big-box:focus-within {
+  border-color: var(--violet);
+}
+.products-page .products .single-search-input {
+  flex: 1;
+  min-width: 0;
+  background: none;
+  outline: 0;
+  color: var(--text);
+  font-family: "Inter", sans-serif;
+}
+.products-page .products .single-button-search {
+  flex-shrink: 0;
+  color: #fff;
+  background: linear-gradient(135deg, var(--violet), var(--blue));
+}
+
+/* New / Price / Views va kategoriyalar */
+.products-page .products .dishes-filter-box .MuiButton-root,
+.products-page .products .category-main .MuiButton-root {
+  border-radius: 999px;
+}
+.products-page .products .MuiButton-colorSecondary {
+  color: var(--muted);
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.products-page .products .MuiButton-colorSecondary:hover {
+  color: var(--text);
+  background: rgba(139, 92, 246, 0.2);
+}
+.products-page .products .dishes-filter-box .MuiButton-colorPrimary,
+.products-page .products .category-main .MuiButton-colorPrimary {
+  color: #fff;
+  background: linear-gradient(135deg, var(--violet), var(--blue));
+  box-shadow: 0 8px 22px rgba(99, 102, 241, 0.4);
+}
+
+/* Card: shakli va joylashuvi asl holida */
+.products-page .products .product-img {
+  background-position: center;
+  border: 1px solid var(--line);
+  box-sizing: border-box;
   overflow: hidden;
 }
-
-.products-page .chosen-product .chosen-product-slider .swiper-area {
-  --swiper-navigation-color: #fff;
-  --swiper-pagination-color: #fff;
-  width: 100%;
-  height: 1020px;
+.products-page .products .product-img:before {
+  background: rgba(6, 8, 24, 0.55);
+}
+.products-page .products .product-img .product-sale {
+  background: linear-gradient(135deg, var(--violet), var(--blue));
+  font-family: "Inter", sans-serif;
+}
+.products-page .products .product-desc .product-title {
+  font-family: "Space Grotesk", sans-serif;
+  color: var(--text);
+  text-align: center;
+}
+.products-page .products .product-desc .product-desc {
+  font-family: "Space Grotesk", sans-serif;
+  color: var(--cyan);
+  gap: 2px;
+}
+.products-page .products .shop-btn {
+  left: calc(50% - 32px);
+  top: calc(100% - 58px);
+  background: linear-gradient(135deg, var(--violet), var(--blue));
+  border: 2px solid rgba(255, 255, 255, 0.55);
+}
+.products-page .products .view-btn {
+  top: calc(100% - 52px);
+  background: rgba(6, 8, 24, 0.7);
+}
+.products-page .products .no-data {
+  color: var(--muted);
 }
 
-.products-page
-  .chosen-product
-  .chosen-product-slider
-  .swiper-area
-  .slider-image {
+.products-page .products .MuiPaginationItem-root {
+  color: var(--text);
+}
+.products-page .products .MuiPaginationItem-root.Mui-selected {
+  color: #fff;
+  background: linear-gradient(135deg, var(--violet), var(--blue));
+}
+
+.products-page .products .brands-logo {
+  background: rgba(255, 255, 255, 0.03);
+  border-block: 1px solid var(--line);
+}
+.products-page .products .brands-logo .review-box {
+  box-sizing: border-box;
+  border: 1px solid var(--line);
+  box-shadow: none;
+  background: rgba(255, 255, 255, 0.04);
+}
+.products-page .products .review-box img {
   width: 100%;
   height: 100%;
+  object-fit: contain;
+}
+.products-page .products .address iframe {
+  max-width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 24px;
 }
 
-.products-page .chosen-product .chosen-product-info {
-  padding: 30px 40px;
-  width: 49%;
-  height: 480px;
-  display: flex;
-  background: #ffffff;
-  box-shadow:
-    9px 13px 14px 5px rgba(0, 0, 0, 0.25),
-    inset -1px 2px 10px 3px rgba(0, 0, 0, 0.25);
-  border-radius: 16px;
+/* ================= PRODUCT DETAIL ================= */
+.products-page .chosen-product {
+  padding: 28px 0 80px;
+}
+.products-page .pd-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 24px;
+  color: var(--muted);
+  text-decoration: none;
+  font-weight: 500;
+}
+.products-page .pd-back:hover {
+  color: var(--text);
 }
 
-.products-page .chosen-product .chosen-product-info .info-box {
+.products-page .pd-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: start;
+}
+
+.products-page .pd-gallery {
+  min-width: 0;
+  --swiper-navigation-color: #fff;
+  --swiper-navigation-size: 18px;
+}
+.products-page .pd-main {
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  background: #11142b;
+  box-shadow: 0 30px 80px rgba(99, 102, 241, 0.22);
+}
+.products-page .pd-main img {
+  display: block;
   width: 100%;
-  height: auto;
+  aspect-ratio: 5 / 4;
+  object-fit: cover;
+}
+.products-page .pd-main .swiper-button-prev,
+.products-page .pd-main .swiper-button-next {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(6, 8, 24, 0.65);
+  backdrop-filter: blur(8px);
+}
+.products-page .pd-main .swiper-button-prev svg,
+.products-page .pd-main .swiper-button-next svg {
+  width: 40%;
+  height: 40%;
+}
+.products-page .pd-thumbs {
+  margin-top: 14px;
+}
+.products-page .pd-thumbs img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: 2px solid transparent;
+  border-radius: 16px;
+  box-sizing: border-box;
+  opacity: 0.55;
+  cursor: pointer;
+}
+.products-page .pd-thumbs .swiper-slide-thumb-active img {
+  border-color: var(--violet);
+  opacity: 1;
+}
+
+.products-page .pd-info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+.products-page .pd-chip {
+  padding: 5px 14px;
+  border: 1px solid rgba(139, 92, 246, 0.55);
+  border-radius: 999px;
+  background: rgba(139, 92, 246, 0.14);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+.products-page .pd-name {
+  margin: 0;
+  font:
+    700 clamp(2rem, 4.6vw, 3.2rem) / 1.1 "Space Grotesk",
+    sans-serif;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+.products-page .pd-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+}
+.products-page .pd-meta .MuiRating-iconEmpty {
+  color: rgba(255, 255, 255, 0.25);
+}
+.products-page .pd-views {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.products-page .pd-desc {
+  margin: 0;
+  line-height: 1.75;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.products-page .pd-facts {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.products-page .pd-facts > div,
+.products-page .pd-resto,
+.products-page .pd-buy {
+  box-sizing: border-box;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.045);
+}
+.products-page .pd-facts > div {
+  display: flex;
+  flex-direction: column;
+  padding: 14px 18px;
+}
+.products-page .pd-facts span,
+.products-page .pd-buy > div span,
+.products-page .pd-resto span {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.products-page .pd-buy {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 18px 22px;
+}
+.products-page .pd-buy > div {
   display: flex;
   flex-direction: column;
 }
-
-.products-page .chosen-product .info-box .product-name {
-  font-family: "Poppins";
-  font-style: normal;
-  font-weight: 600;
-  font-size: 30px;
-  line-height: 36px;
-  color: #000000;
+.products-page .pd-buy strong {
+  font:
+    700 2.2rem / 1.15 "Space Grotesk",
+    sans-serif;
+  color: var(--cyan);
+}
+.products-page .pd-buy .MuiButton-root {
+  padding: 13px 28px;
+  border-radius: 999px;
+  text-transform: none;
+  font:
+    600 1rem "Inter",
+    sans-serif;
+  color: #fff;
+  background: linear-gradient(135deg, var(--violet), var(--blue));
+  box-shadow: 0 12px 30px rgba(99, 102, 241, 0.4);
 }
 
-.products-page .chosen-product .info-box .resto-name {
-  margin-top: 16px;
-  font-family: "Poppins";
-  font-style: normal;
-  font-weight: 600;
-  font-size: 17px;
-  line-height: 15px;
-  color: #979797;
-}
-
-.products-page .chosen-product .info-box .rating-box {
-  margin-top: 20px;
+.products-page .pd-resto {
   width: 100%;
-  height: auto;
   display: flex;
-  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
-  align-items: center;
+  gap: 10px;
+  padding: 14px 18px;
 }
-
-.products-page .chosen-product .rating-box .star-box {
-  width: auto;
-  height: auto;
+.products-page .pd-resto > div {
   display: flex;
-  flex-direction: row;
-  align-items: center;
+  flex-direction: column;
 }
-
-.products-page .chosen-product .rating-box .evaluation-box {
-  width: auto;
-  height: auto;
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-}
-
-.products-page .chosen-product .rating-box .evaluation-box .product-view {
+.products-page .pd-resto a {
   display: flex;
   align-items: center;
+  gap: 8px;
+  color: var(--text);
+  text-decoration: none;
 }
 
-.products-page .chosen-product .info-box .product-desc {
-  height: 112px;
-  margin-top: 30px;
-  margin-bottom: 30px;
-  font-family: "Poppins";
-  font-style: normal;
-  font-weight: 600;
-  font-size: 18px;
-  line-height: 22px;
-  color: #000000;
+@media (max-width: 899px) {
+  .products-page .pd-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 420px) {
+  .products-page .pd-buy .MuiButton-root {
+    width: 100%;
+  }
 }
 
-.products-page .chosen-product .info-box .product-price {
-  margin-top: 20px;
-  margin-bottom: 20px;
-  width: 100%;
-  height: auto;
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-  align-items: center;
+/* ---------- RESPONSIV (kompyuterda joylashuv o'zgarmaydi) ---------- */
+/* Sichqoncha yo'q qurilmada savat tugmasi doim ko'rinadi */
+@media (hover: none) {
+  .products-page .products .shop-btn,
+  .products-page .products .view-btn {
+    opacity: 1;
+  }
 }
-
-.products-page .chosen-product .product-price span {
-  font-family: "Poppins";
-  font-style: normal;
-  font-weight: 600;
-  font-size: 25px;
-  line-height: 22px;
-  color: #000000;
+@media (max-width: 1199px) {
+  .products-page .products .top-text p {
+    margin-left: 0;
+  }
 }
-
-.products-page .chosen-product .button-box {
-  width: 100%;
-  height: auto;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+@media (max-width: 899px) {
+  .products-page .products .top-text {
+    flex-direction: column;
+    justify-content: center;
+    gap: 16px;
+    height: auto;
+    margin-top: 28px;
+  }
+  .products-page .products .top-text p {
+    margin: 0;
+    text-align: center;
+    font-size: 30px;
+  }
+  .products-page .products .single-search-big-box {
+    width: min(337px, 100%);
+  }
+  .products-page .products .dishes-filter-section {
+    width: 100%;
+    margin-top: 30px;
+    justify-content: center;
+  }
+  .products-page .products .dishes-filter-box .order {
+    margin: 0 6px;
+  }
+  .products-page .products .brands-logo {
+    height: auto;
+    padding-bottom: 40px;
+  }
+  .products-page .products .brands-logo .family-brands .brand-list {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0 20px;
+  }
+  .products-page .products .brands-logo .review-box {
+    width: calc(50% - 10px);
+    height: 260px;
+  }
 }
-
-.products-page .chosen-product .button-box button {
-  width: 230px;
-  height: 44px;
-  font-family: "Poppins";
-  font-style: normal;
-  font-weight: 600;
-  font-size: 15px;
-  line-height: 22px;
-  color: #f8f8ff;
-}
-
-.products-page .chosen-product .title {
-  font-family: "Dancing Script";
-  font-style: normal;
-  font-weight: 700;
-  font-size: 36px;
-  line-height: 43px;
-  margin-top: 40px;
+@media (max-width: 599px) {
+  .products-page .products .product-wrapper {
+    flex: 1;
+    min-width: 0;
+    margin-left: 10px;
+  }
+  .products-page .products .product-card {
+    width: 100%;
+    max-width: 273px;
+    margin-right: 0;
+  }
+  .products-page .products .product-card .product-img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 273 / 275;
+  }
+  .products-page .products .brands-logo .review-box {
+    height: 180px;
+    padding: 10px;
+  }
 }
