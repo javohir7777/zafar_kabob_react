@@ -41,7 +41,7 @@ export default function Products(props: ProductsProps) {
     page: 1,
     limit: 8,
     order: "createdAt",
-    productCollection: ProductCollection.DISH,
+    productCollection: ProductCollection.KABOB,
   });
   const [searchText, setSearchText] = useState<string>("");
   const history = useHistory();
@@ -232,6 +232,19 @@ export default function Products(props: ProductsProps) {
                   }
                 >
                   Dish
+                </Button>
+                <Button
+                  variant={"contained"}
+                  color={
+                    productSearch.productCollection === ProductCollection.KABOB
+                      ? "primary"
+                      : "secondary"
+                  }
+                  onClick={() =>
+                    searchCollectionHandler(ProductCollection.KABOB)
+                  }
+                >
+                  Kabob
                 </Button>
               </div>
             </Stack>

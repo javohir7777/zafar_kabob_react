@@ -1,10 +1,8 @@
 import ActiveUsers from "./ActiveUsers";
 import Advertisement from "./Advertisement";
-import Events from "./Events";
+// import Events from "./Events";
 import NewDishes from "./NewDishes";
 import PopularDishes from "./PopularDishes";
-import Statistics from "./Statistics";
-import "../../../css/home.css";
 import { useEffect } from "react";
 
 import { Dispatch } from "@reduxjs/toolkit";
@@ -15,6 +13,7 @@ import ProductService from "../../services/ProductService";
 import { ProductCollection } from "../../../lib/enums/product.enum";
 import MemberService from "../../services/MemberService";
 import { Member } from "../../../lib/types/member";
+import "../../../css/home.css";
 
 const actionDispatch = (dispatch: Dispatch) => ({
   setPopularDishes: (data: Product[]) => dispatch(setPopularDishes(data)),
@@ -33,7 +32,7 @@ export default function HomePage() {
         page: 1,
         limit: 4,
         order: "productViwes",
-        productCollection: ProductCollection.DISH,
+        productCollection: ProductCollection.KABOB,
       })
       .then((data) => setPopularDishes(data))
       .catch((err) => console.log(err));
@@ -56,12 +55,11 @@ export default function HomePage() {
 
   return (
     <div className={"homepage"}>
-      <Statistics />
       <PopularDishes />
       <NewDishes />
       <Advertisement />
       <ActiveUsers />
-      <Events />
+      {/* <Events /> */}
     </div>
   );
 }

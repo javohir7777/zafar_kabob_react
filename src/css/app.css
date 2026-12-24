@@ -1,39 +1,121 @@
-.App {
-  text-align: center;
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap");
+
+/* ================= UMUMIY STILLAR ================= */
+
+:root {
+  --bg: #060818;
+  --line: rgba(255, 255, 255, 0.09);
+  --text: #eef0ff;
+  --muted: #9aa3c7;
+  --violet: #8b5cf6;
+  --blue: #3b82f6;
+  --cyan: #22d3ee;
+  --gradient: linear-gradient(90deg, #a78bfa 0%, #60a5fa 50%, var(--cyan) 100%);
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+html,
+body,
+#root {
+  height: auto !important;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-float infinite 3s ease-in-out;
-  }
+.wrap {
+  width: min(1200px, 100% - 40px);
+  margin-inline: auto;
 }
 
-.App-header {
-  min-height: 100vh;
+/* ---------- PILL BUTTONS ---------- */
+.pill {
+  padding: 14px 34px;
+  border-radius: 999px;
+  font:
+    600 1rem "Inter",
+    sans-serif;
+  color: #fff;
+  cursor: pointer;
+  transition:
+    transform 0.2s,
+    filter 0.2s;
+}
+.pill:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.12);
+}
+.pill-primary {
+  border: 0;
+  background: linear-gradient(135deg, var(--violet), var(--blue));
+  box-shadow: 0 12px 30px rgba(99, 102, 241, 0.4);
+}
+.pill-ghost {
+  border: 1px solid rgba(139, 92, 246, 0.55);
+  background: rgba(139, 92, 246, 0.14);
+}
+
+/* ---------- AUTH ---------- */
+.auth-card.MuiPaper-root {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
+  gap: 18px;
+  width: min(440px, 100% - 32px);
+  margin: 16px;
+  padding: clamp(24px, 6vw, 38px);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: #11142b;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+  font-family: "Inter", sans-serif;
 }
-
-.App-link {
-  color: rgb(112, 76, 182);
+.auth-card h2 {
+  margin: 0;
+  font:
+    700 2.6rem / 1.1 "Space Grotesk",
+    sans-serif;
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
-
-@keyframes App-logo-float {
-  0% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(10px);
-  }
-  100% {
-    transform: translateY(0px);
-  }
+.auth-card label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+.auth-card input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 13px 16px;
+  color: var(--text);
+  font:
+    400 1rem "Inter",
+    sans-serif;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.05);
+  outline: none;
+}
+.auth-card input:focus {
+  border-color: var(--violet);
+  box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.22);
+}
+.password-wrap {
+  position: relative;
+  display: block;
+}
+.password-wrap input {
+  padding-right: 52px;
+}
+.password-wrap button {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
+  display: flex;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
 }

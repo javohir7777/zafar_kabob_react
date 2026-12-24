@@ -1,94 +1,74 @@
-.foot-desc-txt {
-  margin-top: 22px;
-  font-family: "Poppins";
-  font-style: normal;
-  font-weight: 400;
-  font-size: 16px;
-  line-height: 34px;
-  color: #e3c08d;
+.footer {
+  padding: 52px 0 40px;
+  color: var(--muted);
+  background: var(--bg);
+  border-top: 1px solid var(--line);
+  font-family: "Inter", system-ui, sans-serif;
+  line-height: 1.7;
 }
-
-.sns-context {
-  margin-top: 17px;
-  width: 137px;
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
+.footer a {
+  color: inherit;
+  text-decoration: none;
 }
-
-.foot-category-title {
-  width: 106px;
-  font-family: "Poppins";
-  font-style: normal;
-  font-weight: 600;
-  font-size: 24px;
-  line-height: 34px;
-  color: #c5c8c9;
+.footer a:hover {
+  color: var(--text);
 }
-
-.foot-category-link {
-  margin-top: 20px;
-  height: 170px;
+.footer h4 {
+  margin: 4px 0;
+  color: var(--text);
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1.4fr;
+  gap: 36px;
+}
+.footer-grid > div {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  height: 170px;
-  font-family: "Poppins";
-  font-style: normal;
-  font-weight: 400;
-  font-size: 16px;
-  line-height: 34px;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+}
+.footer-grid a,
+.footer-grid span {
+  overflow-wrap: anywhere;
+}
+.footer p {
+  max-width: 380px;
+  margin: 0;
 }
 
-.foot-category-link a {
-  color: #e3c08d;
-  text-decoration: none;
-  cursor: pointer;
+/* Logo: navbardagi logo bilan bir xil */
+.footer a.footer-logo {
+  font:
+    700 1.3rem "Space Grotesk",
+    sans-serif;
+  color: var(--text);
+  white-space: nowrap;
+}
+.footer .footer-logo span {
+  background: linear-gradient(90deg, #a78bfa, var(--cyan));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
-.find-us {
+.socials {
   display: flex;
-  flex-direction: row;
+  gap: 14px;
+}
+.socials img {
+  width: 22px;
+  height: 22px;
 }
 
-.find-us span {
-  font-family: "Poppins";
-  font-style: normal;
-  font-weight: 700;
-  font-size: 18px;
-  line-height: 34px;
-  color: #c5c8c9;
-}
-
-.find-us div {
-  margin-left: 10px;
-  font-family: "Poppins";
-  font-style: normal;
-  font-weight: 400;
-  font-size: 16px;
-  line-height: 34px;
-  color: #e3c08d;
-}
-
-.copyright-txt {
-  margin-top: 17px;
-  font-family: "Poppins";
-  font-style: normal;
-  font-weight: 400;
-  font-size: 16px;
-  line-height: 34px;
-  color: #e3c08d;
-}
-
-.foot-category-title:after {
-  display: block;
-  content: "";
-  border-bottom: solid 2px #d7b686;
-  transform: scaleX(0);
-  transition: transform 250ms ease-in-out;
-  transform-origin: 0% 50%;
-}
-
-.foot-category-title:hover:after {
-  transform: scaleX(1);
+@media (max-width: 899px) {
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 28px 20px;
+  }
+  .footer-grid > div:first-child,
+  .footer-grid > div:last-child {
+    grid-column: 1 / -1;
+  }
 }

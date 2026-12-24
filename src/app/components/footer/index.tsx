@@ -1,99 +1,42 @@
-import React from "react";
-import { Box, Container, Stack } from "@mui/material";
 import { Link } from "react-router-dom";
-import styled from "styled-components";
-
-const Footers = styled.div`
-  width: 100%;
-  height: 590px;
-  display: flex;
-  background: #343434;
-  background-size: cover;
-`;
+import { useGlobals } from "../../hooks/useGlobals";
 
 export default function Footer() {
-  const authMember = null;
+  const { authMember } = useGlobals();
 
   return (
-    <Footers>
-      <Container>
-        <Stack direction={"row"} sx={{ mt: "94px" }}>
-          <Stack direction={"column"} style={{ width: "340px" }}>
-            <Box>
-              <img
-                width={"100px"}
-                src={"/icons/zafar_kabob.svg"}
-                alt="No img?"
-              />
-            </Box>
-            <Box className={"foot-desc-txt"}>
-              Focusing on the gourmet Turkish breakfast as well as the youth
-              society, CZN Zafar kabob Gurme aims to bring Turkish cuisine back.
-              CZN Zafar kabob Gurme creates an illusion with its cuisine.
-            </Box>
-            <Box className="sns-context">
-              <img src={"/icons/facebook.svg"} alt="No img?" />
-              <img src={"/icons/twitter.svg"} alt="No img?" />
-              <img src={"/icons/instagram.svg"} alt="No img?" />
-              <img src={"/icons/youtube.svg"} alt="No img?" />
-            </Box>
-          </Stack>
-          <Stack sx={{ ml: "288px" }} direction={"row"}>
-            <Stack>
-              <Box>
-                <Box className={"foot-category-title"}>Bo'limlar</Box>
-                <Box className={"foot-category-link"}>
-                  <Link to="/">Home</Link>
-                  <Link to="/products">Products</Link>
-                  {authMember && <Link to="/orders">Orders</Link>}
-                  <Link to="/help">Help</Link>
-                </Box>
-              </Box>
-            </Stack>
-            <Stack sx={{ ml: "100px" }}>
-              <Box>
-                <Box className={"foot-category-title"}>Find us</Box>
-                <Box
-                  sx={{
-                    display: "flex",
-                    flexDirection: "column",
-                    mt: "20px",
-                    justifyContent: "space-between",
-                  }}
-                  className={"foot-category-link"}
-                >
-                  <Box
-                    sx={{ display: "flex", flexDirection: "row" }}
-                    className="find-us"
-                  >
-                    <span>L.</span>
-                    <div>Downtown, Dubai</div>
-                  </Box>
-                  <Box className={"find-us"}>
-                    <span>P.</span>
-                    <div>+971 4 554 7777</div>
-                  </Box>
-                  <Box className={"find-us"}>
-                    <span>E.</span>
-                    <div>devexuz@gmail.com</div>
-                  </Box>
-                  <Box className={"find-us"}>
-                    <span>H.</span>
-                    <div>Visit 24 hours</div>
-                  </Box>
-                </Box>
-              </Box>
-            </Stack>
-          </Stack>
-        </Stack>
-        <Stack
-          style={{ border: "1px solid #C5C8C9", width: "100%", opacity: "0.2" }}
-          sx={{ mt: "80px" }}
-        ></Stack>
-        <Stack className={"copyright-txt"}>
-          © Copyright Devex Global, All rights reserved.
-        </Stack>
-      </Container>
-    </Footers>
+    <footer className={"footer"}>
+      <div className={"wrap footer-grid"}>
+        <div>
+          <Link to="/" className={"footer-logo"}>
+            Zafar <span>Kabob</span>
+          </Link>
+          <p>
+            Our goal is to enter the global market and bring the taste of Zafar
+            Kabob to people.
+          </p>
+          <div className={"socials"}>
+            {["facebook", "twitter", "instagram", "youtube"].map((name) => (
+              <img key={name} src={`/icons/${name}.svg`} alt={name} />
+            ))}
+          </div>
+        </div>
+        <div>
+          <h4>Sections</h4>
+          <Link to="/">Home</Link>
+          <Link to="/products">Products</Link>
+          {authMember && <Link to="/orders">Orders</Link>}
+          <Link to="/help">Help</Link>
+        </div>
+        <div>
+          <h4>Find us</h4>
+          <span>Uzbekistan, Karshi</span>
+          <a href="tel:+998996786762">+998 99 678 67 62</a>
+          <a href="mailto:javohirjumayev7777@gmail.com">
+            javohirjumayev7777@gmail.com
+          </a>
+        </div>
+      </div>
+    </footer>
   );
 }

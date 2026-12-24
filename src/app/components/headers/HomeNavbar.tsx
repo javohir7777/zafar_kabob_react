@@ -8,12 +8,17 @@ import {
   Stack,
 } from "@mui/material";
 import { Logout } from "@mui/icons-material";
-import { NavLink } from "react-router-dom";
+import MenuIcon from "@mui/icons-material/Menu";
+import CloseIcon from "@mui/icons-material/Close";
+import IconButton from "@mui/material/IconButton";
+import { useEffect, useState } from "react";
+import { NavLink, useLocation } from "react-router-dom";
 import Basket from "./Basket";
 import { CartItem } from "../../../lib/types/search";
 import { useGlobals } from "../../hooks/useGlobals";
 import { serverApi } from "../../../lib/config";
 import React from "react";
+import Sphere from "../../screens/homePage/Sphere";
 
 interface HomeNavbarProps {
   cartItems: CartItem[];
@@ -44,6 +49,17 @@ export default function HomeNavbar(props: HomeNavbarProps) {
     handleLogoutRequest,
   } = props;
   const { authMember } = useGlobals();
+  const [menuOpen, setMenuOpen] = useState<boolean>(false);
+  const { pathname } = useLocation();
+
+  // sahifa almashsa menyu yopiladi
+  useEffect(() => setMenuOpen(false), [pathname]);
+
+  // link yoki Login bosilganda menyu yopiladi
+  const handleMenuClick = (e: React.MouseEvent<HTMLElement>) => {
+    if ((e.target as HTMLElement).closest("a, .login-button"))
+      setMenuOpen(false);
+  };
 
   /** HANDLERS **/
 
@@ -53,14 +69,15 @@ export default function HomeNavbar(props: HomeNavbarProps) {
         <Stack className="menu">
           <Box>
             <NavLink to="/">
-              <img
-                className="brand-logo"
-                src="/icons/zafar_kabob.svg"
-                alt="Zafar kabob Logo"
-              />
+              <span className="brand-logo">
+                Zafar <span>Kabob</span>
+              </span>
             </NavLink>
           </Box>
-          <Stack className="links">
+          <Stack
+            className={menuOpen ? "links open" : "links"}
+            onClick={handleMenuClick}
+          >
             <Box className={"hover-line"}>
               <NavLink to="/" activeClassName={"underline"}>
                 Home
@@ -166,26 +183,47 @@ export default function HomeNavbar(props: HomeNavbarProps) {
               </MenuItem>
             </Menu>
           </Stack>
+          <IconButton
+            className="burger-button"
+            aria-label={menuOpen ? "close menu" : "open menu"}
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen(!menuOpen)}
+          >
+            {menuOpen ? <CloseIcon /> : <MenuIcon />}
+          </IconButton>
         </Stack>
         <Stack className={"header-frame"}>
           <Stack className={"detail"}>
-            <Box className={"head-main-txt"}>World's Most Delicous Cousine</Box>
-            <Box className={"wel-txt"}>The Choice, not just a choice</Box>
+            <Box className={"head-main-txt"}>
+              Zafar Kabob <span>Family Restaurant</span>
+            </Box>
+            <Box className={"wel-txt"}>
+              We are happy to deliver delicious food to your family
+            </Box>
             <Box className={"service-txt"}>24 hours service</Box>
             <Box className={"signup"}>
               {!authMember ? (
-                <Button
-                  variant="contained"
-                  className={"signup-button"}
-                  onClick={() => setSignupOpen(true)}
-                >
-                  SIGN UP
-                </Button>
+                <>
+                  <Button
+                    variant="contained"
+                    className={"signup-button"}
+                    onClick={() => setSignupOpen(true)}
+                  >
+                    SIGN UP
+                  </Button>
+                  <Button
+                    variant="outlined"
+                    className={"hero-login-button"}
+                    onClick={() => setLoginOpen(true)}
+                  >
+                    LOGIN
+                  </Button>
+                </>
               ) : null}
             </Box>
           </Stack>
           <Box className={"logo-frame"}>
-            <div className={"logo-img"}></div>
+            <Sphere />
           </Box>
         </Stack>
       </Container>

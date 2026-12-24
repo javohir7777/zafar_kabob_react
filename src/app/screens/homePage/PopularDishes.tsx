@@ -89,7 +89,7 @@ export default function PopularDishes() {
                 );
               })
             ) : (
-              <Box className="no-data">New porducts are not available!</Box>
+              <Box className="no-data">Popular dishes are not available!</Box>
             )}
           </Stack>
         </Stack>

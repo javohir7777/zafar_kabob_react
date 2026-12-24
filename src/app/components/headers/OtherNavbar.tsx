@@ -8,7 +8,11 @@ import {
   Stack,
 } from "@mui/material";
 import { Logout } from "@mui/icons-material";
-import { NavLink } from "react-router-dom";
+import MenuIcon from "@mui/icons-material/Menu";
+import CloseIcon from "@mui/icons-material/Close";
+import IconButton from "@mui/material/IconButton";
+import { useEffect, useState } from "react";
+import { NavLink, useLocation } from "react-router-dom";
 import Basket from "./Basket";
 import { CartItem } from "../../../lib/types/search";
 import { useGlobals } from "../../hooks/useGlobals";
@@ -43,6 +47,17 @@ export default function OtherNavbar(props: OtherNavbarProps) {
     handleLogoutRequest,
   } = props;
   const { authMember } = useGlobals();
+  const [menuOpen, setMenuOpen] = useState<boolean>(false);
+  const { pathname } = useLocation();
+
+  // sahifa almashsa menyu yopiladi
+  useEffect(() => setMenuOpen(false), [pathname]);
+
+  // link yoki Login bosilganda menyu yopiladi
+  const handleMenuClick = (e: React.MouseEvent<HTMLElement>) => {
+    if ((e.target as HTMLElement).closest("a, .login-button"))
+      setMenuOpen(false);
+  };
 
   return (
     <div className="other-navbar">
@@ -50,14 +65,15 @@ export default function OtherNavbar(props: OtherNavbarProps) {
         <Stack className="menu">
           <Box>
             <NavLink to="/">
-              <img
-                className="brand-logo"
-                src="/icons/zafar_kabob.svg"
-                alt="Zafar kabob Logo"
-              />
+              <span className="brand-logo">
+                Zafar <span>Kabob</span>
+              </span>
             </NavLink>
           </Box>
-          <Stack className="links">
+          <Stack
+            className={menuOpen ? "links open" : "links"}
+            onClick={handleMenuClick}
+          >
             <Box className={"hover-line"}>
               <NavLink to="/">Home</NavLink>
             </Box>
@@ -161,6 +177,14 @@ export default function OtherNavbar(props: OtherNavbarProps) {
               </MenuItem>
             </Menu>
           </Stack>
+          <IconButton
+            className="burger-button"
+            aria-label={menuOpen ? "close menu" : "open menu"}
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen(!menuOpen)}
+          >
+            {menuOpen ? <CloseIcon /> : <MenuIcon />}
+          </IconButton>
         </Stack>
       </Container>
     </div>

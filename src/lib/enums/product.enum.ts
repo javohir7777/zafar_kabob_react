@@ -19,7 +19,8 @@ export enum ProductStatus {
   DELETE = "DELETE",
 }
 
-export enum ProductCollection{
+export enum ProductCollection {
+  KABOB = "KABOB",
   DISH = "DISH",
   SALAD = "SALAD",
   DESSERT = "DESSERT",

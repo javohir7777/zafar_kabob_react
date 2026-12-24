@@ -55,7 +55,9 @@ export default function NewDishes() {
                               {product.productName}
                             </Typography>
                             <Divider width="2" height="24" bg="#d9d9d9" />
-                            <Typography className={"price"}>$12</Typography>
+                            <Typography className={"price"}>
+                              ${product.productPrice}
+                            </Typography>
                           </JoyStack>
 
                           <JoyStack>
@@ -72,7 +74,7 @@ export default function NewDishes() {
                   );
                 })
               ) : (
-                <Box className="no-data">New porducts are not available!</Box>
+                <Box className="no-data">New products are not available!</Box>
               )}
             </CssVarsProvider>
           </Stack>
