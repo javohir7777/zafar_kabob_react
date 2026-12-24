@@ -255,13 +255,13 @@
     justify-content: center;
   }
   .home-navbar .logo-frame .sphere {
-    width: min(100%, 320px);
+    width: min(100%, 420px);
   }
 }
 
 /* ---------- SFERA ---------- */
 .sphere {
-  width: min(100%, 540px);
+  width: min(100%, 620px);
   overflow: visible;
   filter: drop-shadow(0 0 40px rgba(139, 92, 246, 0.35));
   animation: float 9s ease-in-out infinite;
