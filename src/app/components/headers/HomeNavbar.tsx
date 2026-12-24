@@ -6,6 +6,7 @@ import {
   Menu,
   MenuItem,
   Stack,
+  useMediaQuery,
 } from "@mui/material";
 import { Logout } from "@mui/icons-material";
 import MenuIcon from "@mui/icons-material/Menu";
@@ -51,6 +52,18 @@ export default function HomeNavbar(props: HomeNavbarProps) {
   const { authMember } = useGlobals();
   const [menuOpen, setMenuOpen] = useState<boolean>(false);
   const { pathname } = useLocation();
+
+  // telefonda savat hamburger yonida turadi
+  const isMobile = useMediaQuery("(max-width:899px)", { noSsr: true });
+  const basket = (
+    <Basket
+      cartItems={cartItems}
+      onAdd={onAdd}
+      onRemove={onRemove}
+      onDelete={onDelete}
+      onDeleteAll={onDeleteAll}
+    />
+  );
 
   // sahifa almashsa menyu yopiladi
   useEffect(() => setMenuOpen(false), [pathname]);
@@ -102,13 +115,12 @@ export default function HomeNavbar(props: HomeNavbarProps) {
                 </NavLink>
               </Box>
             ) : null}
-            <Basket
-              cartItems={cartItems}
-              onAdd={onAdd}
-              onRemove={onRemove}
-              onDelete={onDelete}
-              onDeleteAll={onDeleteAll}
-            />
+            <Box className={"hover-line"}>
+              <NavLink to="/help" activeClassName={"underline"}>
+                Help{" "}
+              </NavLink>
+            </Box>
+            {!isMobile && basket}
 
             {!authMember ? (
               <Box>
@@ -178,6 +190,7 @@ export default function HomeNavbar(props: HomeNavbarProps) {
               </MenuItem>
             </Menu>
           </Stack>
+          {isMobile && basket}
           <IconButton
             className="burger-button"
             aria-label={menuOpen ? "close menu" : "open menu"}

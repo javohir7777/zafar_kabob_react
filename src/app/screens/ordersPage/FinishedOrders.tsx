@@ -26,7 +26,7 @@ export default function FinishedOrders() {
                   const product: Product = order.productData.filter(
                     (ele: Product) => item.productId === ele._id,
                   )[0];
-                  const imagePath = `${serverApi}/${product.productImages[0]}`;
+                  const imagePath = `${serverApi}/${product?.productImages[0]}`;
                   return (
                     <Box key={item._id} className={"orders-name-price"}>
                       <img
@@ -34,7 +34,9 @@ export default function FinishedOrders() {
                         className={"order-dish-img"}
                         alt="No img?"
                       />
-                      <p className={"title-dish"}>{product.productName}</p>
+                      <p className={"title-dish"}>
+                        {product?.productName ?? "Product unavailable"}
+                      </p>
                       <Box className={"price-box"}>
                         <p>${item.itemPrice}</p>
                         <img src={"/icons/close.svg"} alt="No img?" />

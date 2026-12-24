@@ -66,7 +66,7 @@ export default function ProcessOrders(props: ProcessOrdersProps) {
                   const product: Product = order.productData.filter(
                     (ele: Product) => item.productId === ele._id,
                   )[0];
-                  const imagePath = `${serverApi}/${product.productImages[0]}`;
+                  const imagePath = `${serverApi}/${product?.productImages[0]}`;
                   return (
                     <Box key={item._id} className={"orders-name-price"}>
                       <img
@@ -74,7 +74,9 @@ export default function ProcessOrders(props: ProcessOrdersProps) {
                         className={"order-dish-img"}
                         alt="No img?"
                       />
-                      <p className={"title-dish"}>{product.productName}</p>
+                      <p className={"title-dish"}>
+                        {product?.productName ?? "Product unavailable"}
+                      </p>
                       <Box className={"price-box"}>
                         <p>${item.itemPrice}</p>
                         <img src={"/icons/close.svg"} alt="No img?" />
@@ -109,7 +111,7 @@ export default function ProcessOrders(props: ProcessOrdersProps) {
                   <p>${order.orderTotal}</p>
                 </Box>
                 <p className={"data-compl"}>
-                  {moment().format("YY-MM-DD HH:mm")}
+                  {moment(order.createdAt).format("YY-MM-DD HH:mm")}
                 </p>
                 <Button
                   value={order._id}

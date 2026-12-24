@@ -1,354 +1,418 @@
+/* ================= ORDERS PAGE ================= */
+/* Ranglar va shriftlar app.css ichidagi :root dan olinadi */
+body:has(.order-page) {
+  background: var(--bg) !important;
+}
+
 .order-page {
   width: 100%;
-  height: auto;
-  background: #f8f8ff;
   display: flex;
+  color: var(--text);
+  font-family: "Inter", system-ui, sans-serif;
+  background:
+    radial-gradient(
+      45rem 30rem at 90% 0%,
+      rgba(139, 92, 246, 0.26),
+      transparent 62%
+    ),
+    radial-gradient(
+      40rem 28rem at 0% 55%,
+      rgba(34, 211, 238, 0.09),
+      transparent 62%
+    ),
+    var(--bg);
 }
-
 .order-page .order-container {
-  margin-top: 50px;
-  margin-bottom: 50px;
   display: flex;
   flex-direction: row;
+  align-items: flex-start;
+  margin-top: 40px;
+  margin-bottom: 70px;
 }
-
 .order-page .order-left {
-  width: 860px;
-  height: auto;
+  flex: 1;
+  min-width: 0;
 }
-
 .order-page .order-right {
   width: 360px;
-  height: auto;
-  margin-top: 86px;
-  margin-left: 30px;
-  display: flex;
-  flex-direction: column;
+  flex-shrink: 0;
+  margin: 86px 0 0 30px;
 }
 
-.order-page .order-right .order-info-box {
-  width: 360px;
-  height: auto;
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  background: #f8f8ff;
-  box-shadow:
-    15px 14px 4px rgba(0, 0, 0, 0.25),
-    inset -1px 0px 16px 13px rgb(24 23 112 / 20%);
-  border-radius: 16px;
-  margin-bottom: 25px;
-}
-
-.order-page .order-right .order-info-box .member-box {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.order-page .order-right .order-info-box .liner {
+/* ---------- TABLAR ---------- */
+.order-page .order-nav-frame {
   width: 100%;
-  border: 1px solid #a1a1a1;
-  margin-top: 40px;
-  margin-bottom: 8px;
+  margin-bottom: 26px;
+}
+.order-page .order-nav-frame > div {
+  border: 1px solid var(--line) !important;
+  border-radius: 999px;
+  padding: 6px;
+  background: rgba(255, 255, 255, 0.04);
+}
+.order-page .MuiTabs-root {
+  min-height: 0;
+}
+.order-page [role="tablist"] {
+  gap: 6px;
+}
+.order-page .MuiTabs-indicator {
+  display: none;
+}
+.order-page .MuiTab-root {
+  flex: 1;
+  min-width: 0;
+  max-width: none;
+  min-height: 46px;
+  padding: 10px 6px;
+  border-radius: 999px;
+  color: var(--muted);
+  font:
+    600 0.88rem "Inter",
+    sans-serif;
+  letter-spacing: 0.04em;
+}
+.order-page .MuiTab-root.Mui-selected {
+  color: #fff;
+  background: linear-gradient(135deg, var(--violet), var(--blue));
+  box-shadow: 0 10px 26px rgba(99, 102, 241, 0.35);
+}
+.order-page .MuiTabPanel-root {
+  padding: 0;
 }
 
-.order-page .order-info-box .order-user-img {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+/* ---------- BUYURTMA KARTASI ---------- */
+.order-page .order-main-box,
+.order-page .order-info-box {
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.04);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.25);
 }
-
-.order-page .order-info-box .order-user-img .order-user-avatar {
-  width: 117px;
-  height: 112px;
-  filter: drop-shadow(0px 4px 4px rgba(0, 0, 0, 0.25));
-  border-radius: 37px;
-}
-
-.order-page .order-info-box .order-user-icon-box {
-  position: absolute;
-  padding: 5px;
-  width: 30px;
-  height: 30px;
-  top: 81%;
-  right: 0;
-  display: flex;
-  background: rgba(0, 0, 0, 0.33);
-  border-radius: 37px;
-}
-
-.order-page .order-user-icon-box .order-user-prof-img {
-  filter: brightness(0) invert(1);
-}
-
-.order-page .order-info-box .order-user-name {
-  margin-top: 10px;
-  font-family: "Commissioner";
-  font-style: normal;
-  font-weight: 500;
-  font-size: 28px;
-  line-height: 36px;
-  color: #08090d;
-}
-
-.order-page .order-info-box .order-user-prof {
-  font-family: "Commissioner";
-  font-style: normal;
-  font-weight: 500;
-  font-size: 20px;
-  line-height: 36px;
-  color: #a1a1a1;
-}
-
-.order-page .order-info-box .order-user-address {
-  width: 90%;
-  display: flex;
-  flex-direction: row;
-}
-
-.order-page .order-info-box .spec-address-txt {
-  margin-left: 5px;
-  font-family: "DM Sans";
-  font-style: normal;
-  font-weight: 400;
-  font-size: 16px;
-  line-height: 24px;
-  color: #616164;
-}
-
-.order-page .order-info-box .card-input {
-  margin-top: 10px;
-  padding: 10px;
+.order-page .order-main-box {
   width: 100%;
-  height: 40px;
-  background: #f5f5f5;
-  border-radius: 10px;
-  font-family: "Nunito";
-  font-style: normal;
-  font-weight: 400;
-  font-size: 16px;
-  line-height: 22px;
-  border: 0.5px solid #b3a6a6;
-  letter-spacing: -0.02em;
-  color: #434141;
-}
-
-.order-page .order-info-box .card-half-input {
-  margin-top: 10px;
-  padding: 10px;
-  width: 49%;
-  height: 40px;
-  background: #f5f5f5;
-  border-radius: 10px;
-  font-family: "Nunito";
-  font-style: normal;
-  font-weight: 400;
-  font-size: 16px;
-  line-height: 22px;
-  border: 0.5px solid #b3a6a6;
-  letter-spacing: -0.02em;
-  color: #434141;
-}
-
-.order-page .order-info-box .cards-box {
-  margin-top: 35px;
-  width: 80%;
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-}
-
-.order-page .order-info-box .css-wca78v-MuiButtonBase-root-MuiButton-root {
-  min-width: 160px;
-}
-
-.order-page .order-left .order-nav-frame {
-  width: 100%;
-  height: 60px;
-  display: flex;
-  flex-direction: row;
-  justify-content: center;
-  border-bottom: 1px solid #f8f8ff;
-}
-
-.order-page .order-left .order-nav-frame .table-list {
-  display: flex;
-  justify-content: space-between;
-}
-
-.order-page .css-1gsv261 {
-  width: 75%;
-}
-
-.order-page .css-heg063-MuiTabs-flexContainer {
-  justify-content: space-between;
-}
-
-.order-page .order-main-content {
-  width: 855px;
-  height: auto;
-}
-
-.order-page .css-19kzrtu {
-  padding-top: 24px;
-}
-
-.order-page .order-main-content .order-main-box {
-  position: relative;
-  width: 100%;
-  max-height: 285px;
-  margin-bottom: 25px;
-  background: #f8f8ff;
-  box-shadow:
-    -13px 16px 4px rgba(0, 0, 0, 0.25),
-    inset 0px -3px 20px 11px #18177033;
-  border-radius: 16px;
-}
-
-.order-page .order-main-content .order-main-box .order-box-scroll {
-  position: relative;
-  overflow: hidden;
-  width: 100%;
-  min-height: 105px;
-  max-height: 205px;
-  margin-top: 15px;
-  display: flex;
-  flex-direction: column;
-  align-items: start;
-  overflow-y: scroll;
-}
-
-.order-page
-  .order-main-content
-  .order-main-box
-  .order-box-scroll::-webkit-scrollbar {
-  width: 7px;
-}
-
-.order-page
-  .order-main-content
-  .order-main-box
-  .order-box-scroll::-webkit-scrollbar-thumb {
-  background-color: #8989db;
-  border-radius: 5px;
-}
-
-.order-page .order-box-scroll .orders-name-price {
-  position: relative;
-  height: 47px;
-  margin-top: 5px;
-  margin-left: 50px;
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-}
-
-.order-page .order-box-scroll .orders-name-price .order-dish-img {
-  position: relative;
-  width: 50px;
-  height: 47px;
-  border-radius: 29px;
-  background-size: cover;
-}
-
-.order-page .order-box-scroll .orders-name-price .title-dish {
-  position: relative;
-  width: 260px;
-  height: 36px;
-  margin-left: 20px;
-  font-family: "Commissioner";
-  font-style: normal;
-  font-weight: 500;
-  font-size: 22px;
-  line-height: 36px;
-  color: #000000;
-}
-
-.order-page .order-box-scroll .orders-name-price .price-box {
-  position: relative;
-  max-width: 170px;
-  height: 100%;
-  margin-left: 150px;
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.order-page .order-box-scroll .orders-name-price .price-box p {
-  font-family: "Poppins";
-  font-style: normal;
-  font-weight: 400;
-  font-size: 18px;
-  line-height: 27px;
-  color: #262626;
-}
-
-.order-page .order-main-content .order-main-box .total-price-box {
-  position: relative;
-  width: 100%;
-  height: 41px;
-  margin: 7px 0 7px 0;
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: space-around;
+  margin-bottom: 22px;
+  padding: 16px;
   box-sizing: border-box;
-  border-radius: 5px;
-  overflow: hidden;
 }
 
-.order-page .order-main-content .total-price-box .cancel-button {
-  border-radius: 10px;
-  box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
-  max-height: 40px;
-}
-
-.order-page .order-main-content .total-price-box .pay-button {
-  background: #56b74d;
-  color: #f8f8ff;
-  border-radius: 10px;
-  max-height: 40px;
-  box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
-}
-
-.order-page .order-main-content .total-price-box .verify-button {
-  background: #0288d1;
-  color: #f8f8ff;
-  border-radius: 10px;
-  box-shadow:
-    0px 4px 4px rgba(0, 0, 0, 0.25),
-    inset 0px 4px 4px rgba(0, 0, 0, 0.25);
-}
-
-.order-page .order-main-content .order-main-box .total-price-box .box-total {
-  position: relative;
-  max-width: 535px;
-  height: 100%;
+.order-page .order-box-scroll {
+  max-height: 220px;
+  overflow-y: auto;
   display: flex;
-  flex-direction: row;
+  flex-direction: column;
+  gap: 10px;
+  padding-right: 4px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--violet) transparent;
+}
+.order-page .orders-name-price {
+  display: flex;
+  flex-shrink: 0;
   align-items: center;
-  justify-content: center;
+  gap: 16px;
+  padding: 10px 16px 10px 10px;
+  border-radius: 18px;
+  background: rgba(6, 8, 24, 0.55);
+}
+.order-page .order-dish-img {
+  width: 60px;
+  height: 60px;
+  flex-shrink: 0;
+  border-radius: 16px;
+  object-fit: cover;
+}
+.order-page .title-dish {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+  font:
+    600 1.15rem "Space Grotesk",
+    sans-serif;
+}
+.order-page .price-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.order-page .price-box p {
+  margin: 0 !important;
+  white-space: nowrap;
+}
+.order-page .price-box p:last-child {
+  min-width: 56px;
+  text-align: right;
+  font:
+    700 1.15rem "Space Grotesk",
+    sans-serif;
+  color: var(--cyan);
+}
+.order-page .price-box img,
+.order-page .box-total img {
+  width: 12px;
+  height: 12px;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+  opacity: 0.45;
 }
 
-.order-page .total-price-box .box-total p {
-  margin-left: 20px;
-  font-family: "Commissioner";
-  font-style: normal;
-  font-weight: 500;
-  font-size: 14px;
-  line-height: 36px;
-  color: #000000;
+.order-page .total-price-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px dashed rgba(255, 255, 255, 0.14);
+}
+.order-page .box-total {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-right: auto;
+}
+.order-page .box-total img {
+  margin: 0 6px !important;
+}
+.order-page .box-total p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.order-page .box-total p:nth-of-type(even) {
+  color: var(--text);
+  font-weight: 600;
+}
+.order-page .box-total p:last-child {
+  font:
+    700 1.35rem "Space Grotesk",
+    sans-serif;
+  color: var(--cyan);
+}
+.order-page .data-compl {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.8rem;
 }
 
-.order-page .total-price-box .box-total .data-compl {
-  font-family: "Commissioner";
-  font-style: normal;
-  font-weight: 500;
-  font-size: 14px;
-  line-height: 36px;
-  color: #000000;
+/* ---------- TUGMALAR ---------- */
+.order-page .total-price-box .MuiButton-root {
+  min-width: 110px;
+  padding: 10px 22px;
+  border-radius: 999px;
+  font:
+    600 0.88rem "Inter",
+    sans-serif;
+  text-transform: none;
+}
+.order-page .total-price-box .cancel-button {
+  border: 1px solid rgba(248, 113, 113, 0.5);
+  background: transparent;
+  color: #fca5a5;
+  box-shadow: none;
+}
+.order-page .total-price-box .cancel-button:hover {
+  background: rgba(248, 113, 113, 0.12);
+}
+.order-page .total-price-box .pay-button,
+.order-page .total-price-box .verify-button {
+  color: #fff;
+  background: linear-gradient(135deg, var(--violet), var(--blue));
+  box-shadow: 0 12px 28px rgba(99, 102, 241, 0.35);
+}
+
+/* bo'sh ro'yxat rasmi */
+.order-page .MuiTabPanel-root img[src$="noimage-list.svg"] {
+  max-width: 100%;
+  opacity: 0.55;
+  filter: invert(1) hue-rotate(180deg);
+}
+
+/* ---------- O'NG TOMON ---------- */
+.order-page .order-info-box {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.order-page .member-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+.order-page .order-user-img {
+  position: relative;
+}
+.order-page .order-user-avatar {
+  width: 112px;
+  height: 112px;
+  padding: 4px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  object-fit: cover;
+  background: conic-gradient(
+    var(--violet),
+    var(--blue),
+    var(--cyan),
+    var(--violet)
+  );
+}
+.order-page .order-user-icon-box {
+  position: absolute;
+  right: 0;
+  bottom: 6px;
+  width: 32px;
+  height: 32px;
+  padding: 6px;
+  box-sizing: border-box;
+  display: flex;
+  border-radius: 50%;
+  background: #fff;
+}
+.order-page .order-user-prof-img {
+  width: 100%;
+  height: 100%;
+}
+.order-page .order-user-name {
+  margin-top: 12px;
+  font:
+    700 1.6rem "Space Grotesk",
+    sans-serif;
+}
+.order-page .order-user-prof {
+  margin-top: 6px;
+  padding: 3px 12px;
+  border: 1px solid rgba(139, 92, 246, 0.6);
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+.order-page .liner {
+  width: 100%;
+  margin: 24px 0 16px;
+  border-top: 1px solid var(--line);
+}
+.order-page .order-user-address {
+  width: 100%;
+  display: flex;
+  gap: 8px;
+}
+.order-page .order-user-address svg {
+  color: #a78bfa;
+}
+.order-page .spec-address-txt {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: var(--muted);
+  line-height: 24px;
+}
+
+.order-page .card-input,
+.order-page .card-half-input {
+  height: 46px;
+  margin-top: 10px;
+  padding: 0 14px;
+  box-sizing: border-box;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  outline: 0;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text);
+  font:
+    400 1rem "Inter",
+    sans-serif;
+}
+.order-page .card-input {
+  width: 100%;
+}
+.order-page .card-half-input {
+  width: calc(50% - 5px);
+  min-width: 0;
+}
+.order-page .card-input + div {
+  width: 100%;
+}
+.order-page .card-input:focus,
+.order-page .card-half-input:focus {
+  border-color: var(--violet);
+  box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.22);
+}
+.order-page .cards-box {
+  width: 100%;
+  margin-top: 24px;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+.order-page .cards-box img {
+  min-width: 0;
+  max-width: 22%;
+  height: 32px;
+  object-fit: contain;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 1099px) {
+  .order-page .order-container {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .order-page .order-right {
+    width: 100%;
+    max-width: 480px;
+    margin: 10px auto 0;
+  }
+}
+@media (max-width: 599px) {
+  .order-page .MuiTab-root {
+    font-size: 0.68rem;
+    letter-spacing: 0;
+  }
+  .order-page .order-main-box {
+    padding: 12px;
+  }
+  .order-page .orders-name-price {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 4px 12px;
+    padding: 10px;
+  }
+  .order-page .order-dish-img {
+    grid-row: span 2;
+    width: 56px;
+    height: 56px;
+  }
+  .order-page .title-dish {
+    font-size: 1rem;
+  }
+  .order-page .price-box {
+    gap: 8px;
+    font-size: 0.85rem;
+  }
+  .order-page .price-box p:last-child {
+    min-width: 0;
+    margin-left: auto !important;
+    font-size: 1rem;
+  }
+  .order-page .box-total {
+    width: 100%;
+    gap: 6px;
+  }
+  .order-page .box-total img {
+    margin: 0 2px !important;
+  }
+  .order-page .total-price-box .MuiButton-root {
+    flex: 1;
+  }
+  .order-page .data-compl {
+    width: 100%;
+  }
 }
