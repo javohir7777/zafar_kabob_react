@@ -102,11 +102,6 @@ export default function HomeNavbar(props: HomeNavbarProps) {
                 </NavLink>
               </Box>
             ) : null}
-            <Box className={"hover-line"}>
-              <NavLink to="/help" activeClassName={"underline"}>
-                Help{" "}
-              </NavLink>
-            </Box>
             <Basket
               cartItems={cartItems}
               onAdd={onAdd}
