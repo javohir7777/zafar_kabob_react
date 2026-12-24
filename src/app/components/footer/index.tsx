@@ -26,7 +26,6 @@ export default function Footer() {
           <Link to="/">Home</Link>
           <Link to="/products">Products</Link>
           {authMember && <Link to="/orders">Orders</Link>}
-          <Link to="/help">Help</Link>
         </div>
         <div>
           <h4>Find us</h4>

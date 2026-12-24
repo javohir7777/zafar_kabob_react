@@ -109,11 +109,6 @@ export default function OtherNavbar(props: OtherNavbarProps) {
                 </NavLink>
               </Box>
             ) : null}
-            <Box className={"hover-line"}>
-              <NavLink to="/help" activeClassName={"underline"}>
-                Help{" "}
-              </NavLink>
-            </Box>
             {!isMobile && basket}
 
             {!authMember ? (
