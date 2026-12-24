@@ -1,6 +1,7 @@
-import { Box } from "@mui/material";
-import CloudDownloadIcon from "@mui/icons-material/CloudDownload";
-import Button from "@mui/material/Button";
+import PhotoCameraIcon from "@mui/icons-material/PhotoCamera";
+import PersonOutlineIcon from "@mui/icons-material/PersonOutline";
+import PhoneIcon from "@mui/icons-material/Phone";
+import PlaceOutlinedIcon from "@mui/icons-material/PlaceOutlined";
 import { useGlobals } from "../../hooks/useGlobals";
 import { useState } from "react";
 import { MemberUpdateInput } from "../../../lib/types/member";
@@ -28,6 +29,8 @@ export function Settings() {
       memberImage: authMember?.memberImage,
     },
   );
+
+  const [saving, setSaving] = useState<boolean>(false);
 
   /** HANDLERS **/
   const memberNickHandler = (e: T) => {
@@ -59,6 +62,7 @@ export function Settings() {
         throw new Error(Messages.error3);
       }
 
+      setSaving(true);
       const member = new MemberService();
       const result = await member.updateMember(memberUpdateInput);
 
@@ -67,12 +71,14 @@ export function Settings() {
     } catch (err) {
       console.log(err);
       sweetErrorHandling(err).then();
+    } finally {
+      setSaving(false);
     }
   };
 
   const handleImageViewer = (e: T) => {
     const file = e.target.files[0];
-    console.log("file:", file);
+    if (!file) return; // tanlash bekor qilindi
     const fileType = file.type,
       validateImageTypes = ["image/jpg", "image/jpeg", "image/png"];
     if (!validateImageTypes.includes(fileType)) {
@@ -87,80 +93,88 @@ export function Settings() {
   };
 
   return (
-    <Box className={"settings"}>
-      <Box className={"member-media-frame"}>
-        <img src={memberImage} className={"mb-image"} alt="No img?" />
-        <div className={"media-change-box"}>
-          <span>Upload image</span>
-          <p>JPG, JPEG, PNG formats only!</p>
-          <div className={"up-del-box"}>
-            <Button component="label" onChange={handleImageViewer}>
-              <CloudDownloadIcon />
-              <input type="file" hidden />
-            </Button>
+    <form
+      className={"mp-form"}
+      onSubmit={(e) => {
+        e.preventDefault();
+        handlerSubmitButton().then();
+      }}
+    >
+      <div className={"mp-photo"}>
+        <label className={"mp-photo-pick"}>
+          <img src={memberImage} alt="Profile" />
+          <span>
+            <PhotoCameraIcon />
+          </span>
+          <input
+            type="file"
+            accept="image/jpeg,image/png"
+            onChange={handleImageViewer}
+          />
+        </label>
+        <div>
+          <strong>Profile photo</strong>
+          <p>Click the picture to change it. JPG, JPEG or PNG.</p>
+        </div>
+      </div>
+
+      <div className={"mp-fields"}>
+        <label className={"mp-field"}>
+          <span>Username</span>
+          <div>
+            <PersonOutlineIcon />
+            <input
+              type="text"
+              name="memberNick"
+              placeholder="Username"
+              value={memberUpdateInput.memberNick ?? ""}
+              onChange={memberNickHandler}
+            />
           </div>
-        </div>
-      </Box>
-      <Box className={"input-frame"}>
-        <div className={"long-input"}>
-          <label className={"spec-label"}>Username</label>
-          <input
-            className={"spec-input mb-nick"}
-            type="text"
-            placeholder={authMember?.memberNick}
-            value={memberUpdateInput.memberNick}
-            name="memberNick"
-            onChange={memberNickHandler}
-          />
-        </div>
-      </Box>
-      <Box className={"input-frame"}>
-        <div className={"short-input"}>
-          <label className={"spec-label"}>Phone</label>
-          <input
-            className={"spec-input mb-phone"}
-            type="text"
-            placeholder={authMember?.memberPhone ?? "no Phone"}
-            value={memberUpdateInput.memberPhone}
-            name="memberPhone"
-            onChange={memberPhoneHandler}
-          />
-        </div>
-        <div className={"short-input"}>
-          <label className={"spec-label"}>Address</label>
-          <input
-            className={"spec-input  mb-address"}
-            type="text"
-            placeholder={
-              authMember?.memberAddress
-                ? authMember?.memberAddress
-                : "no address"
-            }
-            value={memberUpdateInput.memberAddress}
-            name="memberAddress"
-            onChange={memberAddressHandler}
-          />
-        </div>
-      </Box>
-      <Box className={"input-frame"}>
-        <div className={"long-input"}>
-          <label className={"spec-label"}>Description</label>
-          <textarea
-            className={"spec-textarea mb-description"}
-            placeholder={
-              authMember?.memberDesc ? authMember?.memberDesc : "no description"
-            }
-            value={memberUpdateInput.memberDesc}
-            name="memberDesc"
-            onChange={memberDescriptionHandler}
-          />
-        </div>
-      </Box>
-      <Box className={"save-box"}>
-        <Button variant={"contained"} onClick={handlerSubmitButton}>
-          Save
-        </Button>
-      </Box>
-    </Box>
+        </label>
+        <label className={"mp-field"}>
+          <span>Phone</span>
+          <div>
+            <PhoneIcon />
+            <input
+              type="tel"
+              name="memberPhone"
+              placeholder="Phone number"
+              value={memberUpdateInput.memberPhone ?? ""}
+              onChange={memberPhoneHandler}
+            />
+          </div>
+        </label>
+        <label className={"mp-field wide"}>
+          <span>Address</span>
+          <div>
+            <PlaceOutlinedIcon />
+            <input
+              type="text"
+              name="memberAddress"
+              placeholder="Delivery address"
+              value={memberUpdateInput.memberAddress ?? ""}
+              onChange={memberAddressHandler}
+            />
+          </div>
+        </label>
+        <label className={"mp-field wide"}>
+          <span>About me</span>
+          <div>
+            <textarea
+              name="memberDesc"
+              rows={4}
+              placeholder="Tell us about your favourite food"
+              value={memberUpdateInput.memberDesc ?? ""}
+              onChange={memberDescriptionHandler}
+            />
+          </div>
+        </label>
+      </div>
+
+      <button type="submit" className={"mp-save"} disabled={saving}>
+        {saving ? "Saving..." : "Save changes"}
+      </button>
+    </form>
   );
 }

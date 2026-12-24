@@ -1,10 +1,11 @@
-import { Box, Container, Stack } from "@mui/material";
-import FacebookIcon from "@mui/icons-material/Facebook";
-import InstagramIcon from "@mui/icons-material/Instagram";
-import TelegramIcon from "@mui/icons-material/Telegram";
-import YouTubeIcon from "@mui/icons-material/YouTube";
+import { Container } from "@mui/material";
+import PhoneIcon from "@mui/icons-material/Phone";
+import PlaceOutlinedIcon from "@mui/icons-material/PlaceOutlined";
+import EventOutlinedIcon from "@mui/icons-material/EventOutlined";
+import WorkspacePremiumIcon from "@mui/icons-material/WorkspacePremium";
+import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import { Settings } from "./Settings";
-import { useHistory } from "react-router-dom";
+import { Link, useHistory } from "react-router-dom";
 import { useGlobals } from "../../hooks/useGlobals";
 import "../../../css/userPage.css";
 import { serverApi } from "../../../lib/config";
@@ -15,75 +16,106 @@ export default function UserPage() {
   const { authMember } = useGlobals();
 
   if (!authMember) history.push("/");
+
+  const image = authMember?.memberImage
+    ? `${serverApi}/${authMember.memberImage}`
+    : "/icons/default-user.svg";
+
+  // profil qanchalik to'ldirilgani
+  const checks = [
+    authMember?.memberImage,
+    authMember?.memberPhone,
+    authMember?.memberAddress,
+    authMember?.memberDesc,
+  ];
+  const percent = Math.round(
+    (checks.filter(Boolean).length / checks.length) * 100,
+  );
+
   return (
     <div className={"user-page"}>
       <Container>
-        <Stack className={"my-page-frame"}>
-          <Stack className={"my-page-left"}>
-            <Box sx={{ display: "flex", flexDirection: "column" }}>
-              <Box className={"menu-name"}>Modify Member Details</Box>
-              <Box className={"menu-content"}>
-                <Settings />
-              </Box>
-            </Box>
-          </Stack>
+        <section className={"mp-hero"}>
+          <div className={"mp-avatar"}>
+            <img src={image} alt="Profile" />
+            <img
+              className={"mp-badge"}
+              src={
+                authMember?.memberType === MemberType.RESTAURNT
+                  ? "/icons/restaurant.svg"
+                  : "/icons/user-badge.svg"
+              }
+              alt=""
+            />
+          </div>
+          <div className={"mp-who"}>
+            <span className={"mp-chip"}>{authMember?.memberType}</span>
+            <h1>{authMember?.memberNick}</h1>
+            <p>
+              {authMember?.memberDesc
+                ? authMember.memberDesc
+                : "No description yet"}
+            </p>
+          </div>
+          <div className={"mp-points"}>
+            <WorkspacePremiumIcon />
+            <strong>{authMember?.memberPoint ?? 0}</strong>
+            <span>Points</span>
+          </div>
+        </section>
 
-          <Stack className={"my-page-right"}>
-            <Box className={"order-info-box"}>
-              <Box
-                sx={{
-                  display: "flex",
-                  flexDirection: "column",
-                  alignItems: "center",
-                }}
-              >
-                <div className={"order-user-img"}>
-                  <img
-                    src={
-                      authMember?.memberImage
-                        ? `${serverApi}/${authMember?.memberImage}`
-                        : "/icons/default-user.svg"
-                    }
-                    className={"order-user-avatar"}
-                    alt="No img?"
-                  />
-                  <div className={"order-user-icon-box"}>
-                    <img
-                      src={
-                        authMember?.memberType === MemberType.RESTAURNT
-                          ? "/icons/restaurant.svg"
-                          : "/icons/user-badge.svg"
-                      }
-                      alt="No img?"
-                    />
-                  </div>
-                </div>
-                <span className={"order-user-name"}>
-                  {authMember?.memberNick}
-                </span>
-                <span className={"order-user-prof"}>
-                  {authMember?.memberType}
-                </span>
-                <span className={"order-user-prof"}>
-                  {authMember?.memberAddress
-                    ? authMember?.memberAddress
-                    : "no address"}
-                </span>
-              </Box>
-              <Box className={"user-media-box"}>
-                <FacebookIcon />
-                <InstagramIcon />
-                <TelegramIcon />
-                <YouTubeIcon />
-              </Box>
-              <p className={"user-desc"}>
-                {authMember?.memberDesc
-                  ? authMember?.memberDesc
-                  : "no description"}
+        <div className={"mp-grid"}>
+          <aside className={"mp-side"}>
+            <div className={"mp-card"}>
+              <div className={"mp-progress-head"}>
+                <h3>Profile strength</h3>
+                <strong>{percent}%</strong>
+              </div>
+              <div className={"mp-progress"}>
+                <i style={{ width: `${percent}%` }} />
+              </div>
+              <p>
+                {percent === 100
+                  ? "Great, your profile is complete."
+                  : "Add a photo, address and description to complete it."}
               </p>
-            </Box>
-          </Stack>
-        </Stack>
+            </div>
+
+            <div className={"mp-card mp-facts"}>
+              <div>
+                <PhoneIcon />
+                {authMember?.memberPhone ?? "no phone"}
+              </div>
+              <div>
+                <PlaceOutlinedIcon />
+                {authMember?.memberAddress
+                  ? authMember.memberAddress
+                  : "no address"}
+              </div>
+              {authMember?.createdAt ? (
+                <div>
+                  <EventOutlinedIcon />
+                  Member since {new Date(authMember.createdAt).getFullYear()}
+                </div>
+              ) : null}
+            </div>
+
+            <div className={"mp-card mp-links"}>
+              <Link to="/orders">
+                My orders <ArrowForwardIcon />
+              </Link>
+              <Link to="/products">
+                Browse the menu <ArrowForwardIcon />
+              </Link>
+            </div>
+          </aside>
+
+          <section className={"mp-card mp-edit"}>
+            <h2>Edit profile</h2>
+            <p>Update your details for faster delivery</p>
+            <Settings />
+          </section>
+        </div>
       </Container>
     </div>
   );

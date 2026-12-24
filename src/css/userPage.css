@@ -1,339 +1,363 @@
+/* ================= MY PAGE ================= */
+/* Ranglar va shriftlar app.css ichidagi :root dan olinadi */
+body:has(.user-page) {
+  background: var(--bg) !important;
+}
+
 .user-page {
   width: 100%;
-  height: auto;
+  padding: 36px 0 80px;
+  overflow: hidden;
+  color: var(--text);
+  font-family: "Inter", system-ui, sans-serif;
+  background:
+    radial-gradient(
+      45rem 30rem at 90% 0%,
+      rgba(139, 92, 246, 0.26),
+      transparent 62%
+    ),
+    radial-gradient(
+      40rem 28rem at 0% 45%,
+      rgba(34, 211, 238, 0.09),
+      transparent 62%
+    ),
+    var(--bg);
+}
+.user-page h1,
+.user-page h2,
+.user-page h3 {
+  font-family: "Space Grotesk", sans-serif;
+  margin: 0;
+}
+.user-page p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* ---------- BANNER ---------- */
+.mp-hero {
   display: flex;
-  background: #f8f8ff;
+  align-items: center;
+  gap: 28px;
+  padding: clamp(22px, 4vw, 40px);
+  border: 1px solid var(--line);
+  border-radius: 32px;
+  background:
+    radial-gradient(
+      28rem 16rem at 100% 0%,
+      rgba(34, 211, 238, 0.22),
+      transparent 70%
+    ),
+    linear-gradient(120deg, rgba(139, 92, 246, 0.28), rgba(59, 130, 246, 0.08));
 }
-
-.user-page .css-heg063-MuiTabs-flexContainer {
-  flex-direction: column;
-}
-
-.user-page .css-mn3ro6-MuiTabs-indicator {
-  height: 0px;
-  width: 0px;
-}
-
-.user-page .css-1ujnqem-MuiTabs-root {
-  width: 100%;
-}
-
-.user-page .my-page-frame {
-  width: 100%;
-  height: auto;
-  display: flex;
-  flex-direction: row;
-  padding: 50px 0 50px 0;
-}
-
-.my-page-frame .my-page-left {
-  width: 70%;
-  height: auto;
-  display: flex;
-  flex-direction: column;
-}
-
-.my-page-left .menu-name {
-  width: 100%;
-  height: 70px;
-  display: flex;
-  justify-content: center;
-  border-bottom: 1px solid #f8f8ff;
-  font-family: "Poppins";
-  font-style: normal;
-  font-weight: 600;
-  font-size: 45px;
-  color: #f8f8ff;
-}
-
-.my-page-left .menu-content {
-  margin-top: 10px;
-  width: 100%;
-  height: auto;
-  display: flex;
-  flex-direction: column;
-}
-
-.my-page-left .write-content {
-  margin-top: 10px;
-  width: 100%;
-  height: auto;
-  display: flex;
-  flex-direction: column;
-}
-
-.user-page .menu-content .post-content {
-  margin-top: 10px;
-  width: 100%;
-  height: auto;
-  display: flex;
-  flex-direction: column;
-}
-
-.my-page-frame .my-page-right {
-  margin-left: 30px;
-  width: 30%;
-  height: auto;
-  display: flex;
-  flex-direction: column;
-}
-
-.user-page .order-info-box {
+.mp-avatar {
   position: relative;
-  padding: 20px;
+  flex-shrink: 0;
+  width: 132px;
+  height: 132px;
+  padding: 4px;
+  border-radius: 50%;
+  background: conic-gradient(
+    var(--violet),
+    var(--blue),
+    var(--cyan),
+    var(--violet)
+  );
+}
+.mp-avatar > img:first-child {
   width: 100%;
-  height: auto;
+  height: 100%;
+  border: 4px solid var(--bg);
+  border-radius: 50%;
+  box-sizing: border-box;
+  object-fit: cover;
+  background: #11142b;
+}
+.mp-avatar .mp-badge {
+  position: absolute;
+  right: 0;
+  bottom: 4px;
+  width: 36px;
+  height: 36px;
+  padding: 7px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  background: #fff;
+}
+.mp-who {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.mp-who h1 {
+  margin: 8px 0 6px;
+  font-size: clamp(1.9rem, 5vw, 3rem);
+  line-height: 1.1;
+}
+.mp-chip {
+  padding: 4px 12px;
+  border: 1px solid rgba(139, 92, 246, 0.6);
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+.mp-points {
   display: flex;
   flex-direction: column;
   align-items: center;
-  background: #f6f2ff;
-  box-shadow:
-    15px 14px 4px rgba(0, 0, 0, 0.25),
-    inset -1px 0px 16px 13px rgb(24 23 112 / 20%);
-  border-radius: 16px;
+  flex-shrink: 0;
+  min-width: 120px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: rgba(6, 8, 24, 0.5);
+}
+.mp-points svg {
+  color: #fbbf24;
+}
+.mp-points strong {
+  font:
+    700 2rem "Space Grotesk",
+    sans-serif;
+}
+.mp-points span {
+  color: var(--muted);
+  font-size: 0.8rem;
 }
 
-.user-page .order-info-box .settings-btn {
-  position: absolute;
-  top: 6%;
-  right: 19%;
+/* ---------- KARTALAR ---------- */
+.mp-grid {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  gap: 22px;
+  margin-top: 22px;
+  align-items: start;
+}
+.mp-side {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  min-width: 0;
+}
+.mp-card {
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.04);
+}
+.mp-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.mp-progress-head strong {
+  color: var(--cyan);
+}
+.mp-progress {
+  height: 8px;
+  margin: 14px 0;
+  overflow: hidden;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.08);
+}
+.mp-progress i {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--violet), var(--cyan));
+  transition: width 0.6s;
+}
+.mp-card p {
+  font-size: 0.88rem;
+}
+.mp-facts {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.mp-facts > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.mp-facts svg {
+  flex-shrink: 0;
+  color: #a78bfa;
+}
+.mp-links {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+}
+.mp-links a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 14px;
+  border-radius: 16px;
+  color: var(--text);
+  text-decoration: none;
+  transition: background 0.2s;
+}
+.mp-links a:hover {
+  background: rgba(139, 92, 246, 0.2);
+}
+
+/* ---------- FORMA ---------- */
+.mp-edit {
+  padding: clamp(20px, 4vw, 36px);
+  min-width: 0;
+}
+.mp-edit h2 {
+  font-size: 1.7rem;
+}
+.mp-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-top: 26px;
+}
+.mp-photo {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 16px;
+  border: 1px dashed rgba(139, 92, 246, 0.55);
+  border-radius: 20px;
+}
+.mp-photo-pick {
+  position: relative;
+  flex-shrink: 0;
+  width: 84px;
+  height: 84px;
   cursor: pointer;
 }
-
-.user-page .order-info-box .order-user-img {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.user-page .order-info-box .order-user-img .order-user-avatar {
-  width: 150px;
-  height: 150px;
-  filter: drop-shadow(0px 4px 4px rgba(0, 0, 0, 0.25));
-  border-radius: 37px;
-}
-
-.user-page .order-info-box .order-user-icon-box {
-  position: absolute;
-  padding: 5px;
-  width: 37px;
-  height: 37px;
-  top: 81%;
-  right: 0;
-  display: flex;
-  background: rgb(209 209 209 / 33%);
-  border-radius: 37px;
-}
-
-.user-page .order-info-box .order-user-name {
-  margin-top: 10px;
-  font-family: "Commissioner";
-  font-style: normal;
-  font-weight: 500;
-  font-size: 28px;
-  line-height: 36px;
-  color: #08090d;
-}
-
-.user-page .order-info-box .order-user-prof {
-  font-family: "Commissioner";
-  font-style: normal;
-  font-weight: 500;
-  font-size: 20px;
-  line-height: 36px;
-  color: #a1a1a1;
-}
-
-.user-page .order-info-box .user-media-box {
-  margin-top: 10px;
-  width: 60%;
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-}
-
-.user-page .order-info-box .user-desc {
-  margin-top: 30px;
-  width: 90%;
-  display: flex;
-  justify-content: center;
-  font-family: "DM Sans";
-  font-style: normal;
-  font-weight: 400;
-  font-size: 16px;
-  line-height: 24px;
-  color: #616164;
-}
-
-.user-page .order-info-box .css-1e3kzd4-MuiButtonBase-root-MuiButton-root {
-  margin-top: 15px;
-  min-width: 90%;
-  height: 44px;
-  text-transform: capitalize;
-  font-style: normal;
-  font-weight: 600;
-  font-size: 25px;
-  line-height: 38px;
-  color: #f8f8ff;
-}
-
-.user-page .menu-box img {
-  width: 25px;
-}
-
-.user-page .menu-box span {
-  margin-left: 30px;
-  font-family: "Poppins";
-  font-style: normal;
-  font-weight: 600;
-  font-size: 25px;
-  line-height: 38px;
-  color: #000000;
-}
-
-.user-page .settings {
-  width: 95%;
-  height: auto;
-  display: flex;
-  flex-direction: column;
-}
-
-.user-page .settings .input-frame {
+.mp-photo-pick img {
   width: 100%;
-  height: auto;
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-}
-
-.user-page .settings .short-input {
-  width: 49%;
-  height: auto;
-  display: flex;
-  flex-direction: column;
-}
-
-.user-page .settings .long-input {
-  width: 100%;
-  height: auto;
-  display: flex;
-  flex-direction: column;
-}
-.user-page .settings .spec-label {
-  font-family: "Source Serif Pro";
-  font-style: normal;
-  font-weight: 400;
-  font-size: 16px;
-  line-height: 25px;
-  color: #f8f8ff;
-}
-
-.user-page .settings .spec-input {
-  position: relative;
-  margin-top: 10px;
-  padding-left: 20px;
-  width: 100%;
-  height: 54px;
-  border: none;
-  background: #f7f7f7;
-  box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
-  border-radius: 5px;
-  font-family: "GT Walsheim Pro";
-  font-style: normal;
-  font-weight: 400;
-  font-size: 15px;
-  line-height: 26px;
-  color: #4f547b;
-}
-
-.user-page .settings .spec-textarea {
-  position: relative;
-  margin-top: 10px;
-  padding: 20px;
-  width: 100%;
-  height: 200px;
-  border: none;
-  background: #f7f7f7;
-  box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
-  border-radius: 5px;
-  font-family: "GT Walsheim Pro";
-  font-style: normal;
-  font-weight: 400;
-  font-size: 15px;
-  line-height: 26px;
-  color: #4f547b;
-}
-
-.user-page .settings .member-media-frame {
-  margin-top: 25px;
-  position: relative;
-  padding: 10px;
-  width: 100%;
-  height: auto;
-  display: flex;
-  border-radius: 5px;
-}
-
-.user-page .settings .member-media-frame .mb-image {
-  width: 100px;
-  height: 100px;
-  border-radius: 50%;
-}
-
-.user-page .settings .media_change-box {
-  position: relative;
-  margin-left: 20px;
-  width: auto;
   height: 100%;
+  border-radius: 22px;
+  object-fit: cover;
+  background: #11142b;
+}
+.mp-photo-pick span {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 22px;
+  background: rgba(6, 8, 24, 0.55);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.mp-photo-pick:hover span,
+.mp-photo-pick:focus-within span {
+  opacity: 1;
+}
+.mp-photo-pick input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.mp-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.mp-field {
   display: flex;
   flex-direction: column;
+  gap: 8px;
+  min-width: 0;
 }
-
-.user-page .settings .media-change-box span {
-  font-family: "GT Walsheim Pro";
-  font-style: normal;
-  font-weight: 400;
-  font-size: 16px;
-  line-height: 18px;
-  color: #140342;
+.mp-field.wide {
+  grid-column: 1 / -1;
 }
-
-.user-page .settings .media-change-box p {
-  margin: 10px 0px 14px 0px;
-  font-family: "GT Walsheim Pro";
-  font-style: normal;
-  font-weight: 400;
-  font-size: 14px;
-  line-height: 16px;
-  color: #4f547b;
+.mp-field > span {
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 500;
 }
-
-.user-page .settings .up-del-box {
-  position: relative;
-  width: 37px;
-  height: 37px;
+.mp-field > div {
   display: flex;
-  background: #cbcbcb;
-  border-radius: 8px;
-  justify-content: center;
   align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.05);
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
 }
-
-.user-page .settings .up-del-box input {
-  position: absolute;
-  width: 20px;
-  height: 16px;
-  padding: 0;
-  background: red;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
+.mp-field > div:focus-within {
+  border-color: var(--violet);
+  box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.22);
+}
+.mp-field svg {
+  color: var(--muted);
+}
+.mp-field input,
+.mp-field textarea {
+  flex: 1;
+  min-width: 0;
+  padding: 14px 0;
   border: 0;
+  outline: 0;
+  background: none;
+  color: var(--text);
+  font:
+    400 1rem "Inter",
+    sans-serif;
+}
+.mp-field textarea {
+  resize: vertical;
+  line-height: 1.6;
+}
+.mp-save {
+  align-self: flex-end;
+  padding: 14px 36px;
+  border: 0;
+  border-radius: 999px;
+  font:
+    600 1rem "Inter",
+    sans-serif;
+  color: #fff;
+  cursor: pointer;
+  background: linear-gradient(135deg, var(--violet), var(--blue));
+  box-shadow: 0 14px 34px rgba(99, 102, 241, 0.4);
+}
+.mp-save:disabled {
+  opacity: 0.6;
+  cursor: wait;
 }
 
-.user-page .settings .save-box {
-  display: flex;
-  justify-content: flex-end;
-  margin-top: 25px;
+@media (max-width: 899px) {
+  .mp-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .mp-side {
+    order: 2;
+  }
+}
+@media (max-width: 599px) {
+  .mp-hero {
+    flex-direction: column;
+    text-align: center;
+  }
+  .mp-points {
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .mp-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .mp-save {
+    align-self: stretch;
+  }
 }
