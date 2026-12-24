@@ -1,40 +1,17 @@
-import React, { useState } from "react";
-import { makeStyles } from "@material-ui/core/styles";
-import Modal from "@material-ui/core/Modal";
-import Backdrop from "@material-ui/core/Backdrop";
-import Fade from "@material-ui/core/Fade";
-import { Fab, Stack, TextField } from "@mui/material";
-import styled from "styled-components";
-import LoginIcon from "@mui/icons-material/Login";
-import { T } from "../../../lib/types/common";
+import React, { FormEvent, useState } from "react";
+import { Dialog, IconButton } from "@mui/material";
+import CloseIcon from "@mui/icons-material/Close";
+import PersonOutlineIcon from "@mui/icons-material/PersonOutline";
+import PhoneIcon from "@mui/icons-material/Phone";
+import LockOutlinedIcon from "@mui/icons-material/LockOutlined";
+import VisibilityIcon from "@mui/icons-material/Visibility";
+import VisibilityOffIcon from "@mui/icons-material/VisibilityOff";
 import { Messages } from "../../../lib/config";
 import { LoginInput, MemberInput } from "../../../lib/types/member";
 import MemberService from "../../services/MemberService";
 import { sweetErrorHandling } from "../../../lib/sweetAlert";
 import { useGlobals } from "../../hooks/useGlobals";
-
-const useStyles = makeStyles((theme) => ({
-  modal: {
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  paper: {
-    backgroundColor: theme.palette.background.paper,
-    border: "2px solid #000",
-    boxShadow: theme.shadows[5],
-    padding: theme.spacing(2, 2, 2),
-  },
-}));
-
-const ModalImg = styled.img`
-  width: 62%;
-  height: 100%;
-  border-radius: 10px;
-  background: #000;
-  margin-top: 9px;
-  margin-left: 10px;
-`;
+import Sphere from "../../screens/homePage/Sphere";
 
 interface AuthenticationModalProps {
   signupOpen: boolean;
@@ -45,29 +22,27 @@ interface AuthenticationModalProps {
 
 export default function AuthenticationModal(props: AuthenticationModalProps) {
   const { signupOpen, loginOpen, handleSignupClose, handleLoginClose } = props;
-  const classes = useStyles();
   const [memberNick, setMemberNick] = useState<string>("");
   const [memberPhone, setMemberPhone] = useState<string>("");
   const [memberPassword, setMemberPassword] = useState<string>("");
+  const [showPassword, setShowPassword] = useState<boolean>(false);
+  const [loading, setLoading] = useState<boolean>(false);
   const { setAuthMember } = useGlobals();
 
   /** HANDLERS **/
 
-  const handleUsername = (e: T) => {
-    setMemberNick(e.target.value);
+  // oyna yopilganda parol tozalanadi
+  const resetSecret = () => {
+    setMemberPassword("");
+    setShowPassword(false);
   };
-  const handlePhone = (e: T) => {
-    setMemberPhone(e.target.value);
+  const closeSignup = () => {
+    resetSecret();
+    handleSignupClose();
   };
-  const handlePassword = (e: T) => {
-    setMemberPassword(e.target.value);
-  };
-  const handlePasswordKeyDown = (e: T) => {
-    if (e.key === "Enter" && signupOpen) {
-      handleSignupRequest().then();
-    } else if (e.key === "Enter" && loginOpen) {
-      handleLoginRequest().then();
-    }
+  const closeLogin = () => {
+    resetSecret();
+    handleLoginClose();
   };
 
   const handleSignupRequest = async () => {
@@ -86,10 +61,10 @@ export default function AuthenticationModal(props: AuthenticationModalProps) {
       const result = await member.signup(signupInput);
 
       setAuthMember(result);
-      handleSignupClose();
+      closeSignup();
     } catch (err) {
       console.log(err);
-      handleSignupClose();
+      closeSignup();
       sweetErrorHandling(err).then();
     }
   };
@@ -107,128 +82,110 @@ export default function AuthenticationModal(props: AuthenticationModalProps) {
       const member = new MemberService();
       const result = await member.login(loginInput);
 
-       setAuthMember(result);
-      handleLoginClose();
+      setAuthMember(result);
+      closeLogin();
     } catch (err) {
       console.log(err);
-      handleLoginClose();
+      closeLogin();
       sweetErrorHandling(err).then();
     }
   };
 
+  const renderDialog = (isSignup: boolean) => (
+    <Dialog
+      open={isSignup ? signupOpen : loginOpen}
+      onClose={isSignup ? closeSignup : closeLogin}
+      maxWidth={false}
+      slotProps={{ paper: { className: "auth-card" } }}
+    >
+      <IconButton
+        className={"am-close"}
+        aria-label={"close"}
+        onClick={isSignup ? closeSignup : closeLogin}
+      >
+        <CloseIcon />
+      </IconButton>
+
+      <div className={"am-side"}>
+        <Sphere />
+      </div>
+
+      <form
+        className={"am-form"}
+        onSubmit={async (e: FormEvent) => {
+          e.preventDefault();
+          if (loading) return;
+          setLoading(true);
+          await (isSignup ? handleSignupRequest() : handleLoginRequest());
+          setLoading(false);
+        }}
+      >
+        <h2>{isSignup ? "Create account" : "Welcome back"}</h2>
+        <p className={"am-sub"}>
+          {isSignup
+            ? "Sign up to order your favourite dishes"
+            : "Login to continue your order"}
+        </p>
+
+        <label className={"am-field"}>
+          <PersonOutlineIcon />
+          <input
+            aria-label={"username"}
+            placeholder={"Username"}
+            autoComplete={"username"}
+            required
+            autoFocus
+            value={memberNick}
+            onChange={(e) => setMemberNick(e.target.value)}
+          />
+        </label>
+
+        {isSignup ? (
+          <label className={"am-field"}>
+            <PhoneIcon />
+            <input
+              type={"tel"}
+              aria-label={"phone number"}
+              placeholder={"Phone number"}
+              autoComplete={"tel"}
+              required
+              value={memberPhone}
+              onChange={(e) => setMemberPhone(e.target.value)}
+            />
+          </label>
+        ) : null}
+
+        <div className={"am-field"}>
+          <LockOutlinedIcon />
+          <input
+            type={showPassword ? "text" : "password"}
+            aria-label={"password"}
+            placeholder={"Password"}
+            autoComplete={isSignup ? "new-password" : "current-password"}
+            required
+            value={memberPassword}
+            onChange={(e) => setMemberPassword(e.target.value)}
+          />
+          <button
+            type={"button"}
+            aria-label={showPassword ? "Hide password" : "Show password"}
+            onClick={() => setShowPassword(!showPassword)}
+          >
+            {showPassword ? <VisibilityOffIcon /> : <VisibilityIcon />}
+          </button>
+        </div>
+
+        <button type={"submit"} className={"am-submit"} disabled={loading}>
+          {loading ? "Please wait..." : isSignup ? "Sign up" : "Login"}
+        </button>
+      </form>
+    </Dialog>
+  );
+
   return (
     <div>
-      <Modal
-        aria-labelledby="transition-modal-title"
-        aria-describedby="transition-modal-description"
-        className={classes.modal}
-        open={signupOpen}
-        onClose={handleSignupClose}
-        closeAfterTransition
-        BackdropComponent={Backdrop}
-        BackdropProps={{
-          timeout: 500,
-        }}
-      >
-        <Fade in={signupOpen}>
-          <Stack
-            className={classes.paper}
-            direction={"row"}
-            sx={{ width: "800px" }}
-          >
-            <ModalImg src={"/img/auth.webp"} alt="camera" />
-            <Stack sx={{ marginLeft: "69px", alignItems: "center" }}>
-              <h2>Signup Form</h2>
-              <TextField
-                sx={{ marginTop: "7px" }}
-                id="outlined-basic"
-                label="username"
-                variant="outlined"
-                onChange={handleUsername}
-              />
-              <TextField
-                sx={{ my: "17px" }}
-                id="outlined-basic"
-                label="phone number"
-                variant="outlined"
-                onChange={handlePhone}
-              />
-              <TextField
-                id="outlined-basic"
-                label="password"
-                variant="outlined"
-                onChange={handlePassword}
-                onKeyDown={handlePasswordKeyDown}
-              />
-              <Fab
-                sx={{ marginTop: "30px", width: "120px" }}
-                variant="extended"
-                color="primary"
-                onClick={handleSignupRequest}
-              >
-                <LoginIcon sx={{ mr: 1 }} />
-                Signup
-              </Fab>
-            </Stack>
-          </Stack>
-        </Fade>
-      </Modal>
-
-      <Modal
-        aria-labelledby="transition-modal-title"
-        aria-describedby="transition-modal-description"
-        className={classes.modal}
-        open={loginOpen}
-        onClose={handleLoginClose}
-        closeAfterTransition
-        BackdropComponent={Backdrop}
-        BackdropProps={{
-          timeout: 500,
-        }}
-      >
-        <Fade in={loginOpen}>
-          <Stack
-            className={classes.paper}
-            direction={"row"}
-            sx={{ width: "700px" }}
-          >
-            <ModalImg src={"/img/auth.webp"} alt="camera" />
-            <Stack
-              sx={{
-                marginLeft: "65px",
-                marginTop: "25px",
-                alignItems: "center",
-              }}
-            >
-              <h2>Login Form</h2>
-              <TextField
-                id="outlined-basic"
-                label="username"
-                variant="outlined"
-                sx={{ my: "10px" }}
-                onChange={handleUsername}
-              />
-              <TextField
-                id={"outlined-basic"}
-                label={"password"}
-                variant={"outlined"}
-                type={"password"}
-                onChange={handlePassword}
-                onKeyDown={handlePasswordKeyDown}
-              />
-              <Fab
-                sx={{ marginTop: "27px", width: "120px" }}
-                variant={"extended"}
-                color={"primary"}
-                onClick={handleLoginRequest}
-              >
-                <LoginIcon sx={{ mr: 1 }} />
-                Login
-              </Fab>
-            </Stack>
-          </Stack>
-        </Fade>
-      </Modal>
+      {renderDialog(true)}
+      {renderDialog(false)}
     </div>
   );
 }
