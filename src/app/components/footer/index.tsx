@@ -17,7 +17,13 @@ export default function Footer() {
           </p>
           <div className={"socials"}>
             {["facebook", "twitter", "instagram", "youtube"].map((name) => (
-              <img key={name} src={`/icons/${name}.svg`} alt={name} />
+              <a
+                href="https://t.me/javohir_zafar0vich"
+                target="_blank"
+                rel="noreferrer"
+              >
+                <img key={name} src={`/icons/${name}.svg`} alt={name} />
+              </a>
             ))}
           </div>
         </div>
@@ -30,8 +36,14 @@ export default function Footer() {
         <div>
           <h4>Find us</h4>
           <span>Uzbekistan, Karshi</span>
-          <a href="tel:+998996786762">+998 99 678 67 62</a>
-          <a href="mailto:javohirjumayev7777@gmail.com">
+          <a href="tel:+998996786762" target="_blank" rel="noreferrer">
+            +998 99 678 67 62
+          </a>
+          <a
+            href="mailto:javohirjumayev7777@gmail.com"
+            target="_blank"
+            rel="noreferrer"
+          >
             javohirjumayev7777@gmail.com
           </a>
         </div>
